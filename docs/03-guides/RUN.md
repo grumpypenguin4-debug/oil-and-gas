@@ -1,0 +1,69 @@
+# خطوات التشغيل
+
+## المتطلبات
+- **Node.js 22 LTS أو أحدث** (تحقق: `node -v`)
+- **npm 10+** (يأتي مع Node)
+- **Git**
+- (اختياري) VS Code مع إضافات Angular Language Service و ESLint و Prettier
+
+## أول مرة
+```bash
+git clone <رابط-المستودع>
+cd <اسم-المجلد>
+npm ci                              # تثبيت الحزم بالضبط كما في package-lock
+npx playwright install chromium     # متصفح اختبارات E2E (مرة واحدة)
+```
+
+## كل مرة قبل العمل
+```bash
+git checkout main
+git pull --rebase origin main       # إلزامي: مطوّر آخر يعمل على نفس الفرع
+npm ci                              # فقط إن تغيّر package-lock.json
+```
+
+## التشغيل المحلي
+```bash
+npm start                           # http://localhost:4200 مع إعادة تحميل تلقائي
+```
+
+## الاختبارات
+```bash
+node scripts/test-all.mjs           # كل شيء: فحص الوثائق، lint، أنواع، وحدات، بناء، E2E
+node scripts/test-all.mjs --quick   # بدون البناء و E2E (للتجربة السريعة أثناء العمل)
+```
+التفاصيل: [TESTING.md](TESTING.md).
+
+## البناء للنشر
+```bash
+npm run build                       # الناتج في dist/<اسم-المشروع>/browser
+npx serve dist/<اسم-المشروع>/browser   # معاينة النسخة النهائية محلياً
+```
+
+## إنشاء patch بعد commit
+```bash
+node scripts/test-all.mjs           # يجب أن ينجح أولاً
+git add -A && git commit -m "short message"
+node scripts/make-patch.mjs         # ينشئ patches/NNNN-short-message.patch ويحدّث السجل
+```
+
+## تطبيق patch مستلم
+```bash
+git pull --rebase origin main
+git am patches/NNNN-title.patch     # يحافظ على رسالة الـ commit والمؤلف
+# إن فشل: git am --abort ثم راجع التعارض
+```
+
+## النشر (يُستكمل في المرحلة 6 بعد اعتماد الاستضافة)
+المقترح: Cloudflare Pages (مجاني)
+- Build command: `npm run build`
+- Output directory: `dist/<اسم-المشروع>/browser`
+- Production branch: `main`
+- متغير بيئة: `NODE_VERSION=22`
+
+## مشاكل شائعة
+| المشكلة | الحل |
+|---|---|
+| `npm ci` يفشل | احذف `node_modules` وتأكد من نسخة Node، ثم أعد |
+| المنفذ 4200 مشغول | `npm start -- --port 4300` |
+| Playwright لا يجد متصفحاً | `npx playwright install chromium` |
+| تعارض بعد pull | لا تستخدم `--force`. حل التعارض يدوياً ثم `git rebase --continue` |
