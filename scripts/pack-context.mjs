@@ -52,7 +52,48 @@ const files = new Set();
 for (const p of CORE) if (existsSync(join(root, p))) files.add(p);
 for (const p of process.argv.slice(2)) collect(p, files);
 
-// 3. write bundle
+// 3. patch status: were the patches sent earlier applied and pushed?
+function patchStatus() {
+  const lines = [];
+  const problems = [];
+  const log = join(root, 'docs', '02-handoff', 'PATCHES.md');
+  const logged = existsSync(log)
+    ? [...readFileSync(log, 'utf8').matchAll(/^\|\s*(\d{4})\s*\|[^|]*\|\s*([^|]+?)\s*\|/gm)].map((m) => [m[1], m[2]])
+    : [];
+  const last = logged.length ? logged[logged.length - 1][0] : '0000';
+  lines.push(`last applied patch (PATCHES.md): ${last}`);
+
+  let subjects = new Set();
+  try { subjects = new Set(git('log -n 500 --format=%s').split('\n')); } catch { /* no git */ }
+  const missingCommits = logged.filter(([, s]) => !subjects.has(s)).map(([n]) => n);
+  if (missingCommits.length) problems.push(`logged but no matching commit: ${missingCommits.join(', ')}`);
+
+  const dir = join(root, 'patches');
+  const files = existsSync(dir) ? readdirSync(dir).filter((f) => /^\d{4}-.+\.patch$/.test(f)).sort() : [];
+  const appliedNums = new Set(logged.map(([n]) => n));
+  const notApplied = files.filter((f) => !appliedNums.has(f.slice(0, 4)));
+  if (notApplied.length) problems.push(`patch files in patches/ NOT applied: ${notApplied.join(', ')}`);
+
+  try {
+    git('fetch -q origin main');
+    const ahead = Number(git('rev-list --count origin/main..HEAD'));
+    const behind = Number(git('rev-list --count HEAD..origin/main'));
+    if (ahead) problems.push(`${ahead} local commit(s) NOT pushed (run: git push)`);
+    if (behind) problems.push(`${behind} commit(s) on GitHub not pulled yet`);
+  } catch { lines.push('push state: unknown (offline)'); }
+
+  try {
+    // only forgotten patches matter here; local edits are not reported
+  } catch { /* no git */ }
+
+  lines.push(problems.length ? 'STATUS: REMINDER' : 'STATUS: OK');
+  problems.forEach((p) => lines.push('- ' + p));
+  return { text: lines.join('\n'), ok: !problems.length };
+}
+const status = patchStatus();
+console.log('\n' + status.text + '\n');
+
+// 4. write bundle
 let tree = '';
 try { tree = git('ls-files'); } catch { tree = '(not a git repository)'; }
 let head = '';
@@ -61,6 +102,9 @@ try { head = git('log --oneline -10'); } catch { /* empty */ }
 const parts = [
   '# PROJECT CONTEXT',
   `generated: ${new Date().toISOString()}`,
+  '',
+  '## PATCH STATUS',
+  status.text,
   '',
   '## recent commits',
   head,
@@ -82,4 +126,5 @@ const bundle = parts.join('\n');
 writeFileSync(out, bundle);
 console.log(`✓ patches/context.txt (${files.size} files, ${Math.round(bundle.length / 1000)}k chars)`);
 if (bundle.length > 200_000) console.log('! large file: include fewer folders to save chat limits.');
+if (!status.ok) console.log('Reminder: node scripts/apply-patches.mjs  then  git push');
 console.log('Next: right-click patches/context.txt > Download, then attach it to a new chat.');
