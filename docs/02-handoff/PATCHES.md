@@ -6,3 +6,4 @@
 | الرقم | الملف | رسالة الـ commit | التاريخ |
 |---|---|---|---|
 | 0001 | 0001-docs-setup.patch | docs setup | 2026-12-05 |
+| 0002 | 0002-repo-decisions.patch | repo decisions | 2026-12-05 |

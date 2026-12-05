@@ -40,13 +40,16 @@ function trackedFiles() {
 
 // ---- built-in checks -------------------------------------------------------
 
+// The only .md allowed outside docs/: a root pointer to docs/README.md.
+const ROOT_MD_ALLOWED = new Set(['CLAUDE.md']);
+
 function checkDocs() {
   const errors = [];
   const files = walk(root);
   const docsDir = join(root, 'docs') + sep;
 
   for (const f of files) {
-    if (f.toLowerCase().endsWith('.md') && !f.startsWith(docsDir)) {
+    if (f.toLowerCase().endsWith('.md') && !f.startsWith(docsDir) && !ROOT_MD_ALLOWED.has(relative(root, f))) {
       errors.push(`.md outside docs/: ${relative(root, f)}`);
     }
   }
@@ -68,7 +71,7 @@ function checkDocs() {
 // Patterns are assembled from parts so this file does not contain them literally.
 const W = (...p) => p.join('');
 const FILE_PATTERNS = [
-  new RegExp(W('cla', 'ude'), 'i'),
+  new RegExp(W('cla', 'ude') + '(?!\\.md)', 'i'), // the root pointer file name is allowed
   new RegExp(W('anth', 'ropic'), 'i'),
   new RegExp(W('chat', 'gpt'), 'i'),
   new RegExp(W('open', 'ai'), 'i'),
