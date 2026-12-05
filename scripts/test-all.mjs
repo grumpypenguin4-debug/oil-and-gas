@@ -40,7 +40,7 @@ function trackedFiles() {
 
 // ---- built-in checks -------------------------------------------------------
 
-// The only .md allowed outside docs/: a root pointer to docs/README.md.
+// The only .md allowed outside docs/: a root pointer to the rules file.
 const ROOT_MD_ALLOWED = new Set(['CLAUDE.md']);
 
 function checkDocs() {
@@ -80,8 +80,13 @@ const FILE_PATTERNS = [
   new RegExp(W('generated ', '(with|by)'), 'i'),
 ];
 const COMMIT_PATTERNS = [...FILE_PATTERNS, new RegExp(W('\\bA', 'I\\b'))];
-// Third-party files we keep verbatim.
-const EXEMPT = [join('docs', 'skills') + sep, 'package-lock.json'];
+// Third-party files kept verbatim, and the two beginner guides that must name the chat tool.
+const EXEMPT = [
+  join('docs', 'skills') + sep,
+  'package-lock.json',
+  join('docs', 'README.md'),
+  join('docs', '00-start', 'START-PROMPT.md'),
+];
 
 function checkWording() {
   const errors = [];

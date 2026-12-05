@@ -47,10 +47,16 @@ node scripts/make-patch.mjs         # ينشئ patches/NNNN-short-message.patch 
 ```
 
 ## تطبيق patch مستلم
+ضع الملفات في `patches/` ثم:
 ```bash
-git pull --rebase origin main
-git am patches/NNNN-title.patch     # يحافظ على رسالة الـ commit والمؤلف
-# إن فشل: git am --abort ثم راجع التعارض
+node scripts/apply-patches.mjs      # يسحب، يطبّق الجديد فقط بالترتيب، ويختبر
+git push
+```
+يدوياً: `git am -3 patches/NNNN-title.patch` (وإن فشل: `git am --abort`).
+
+## تجهيز ملف السياق للمحادثة
+```bash
+node scripts/pack-context.mjs [مجلدات أو ملفات إضافية]   # ينتج patches/context.txt
 ```
 
 ## النشر (يُستكمل في المرحلة 6 بعد اعتماد الاستضافة)

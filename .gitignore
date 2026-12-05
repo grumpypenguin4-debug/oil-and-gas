@@ -1,8 +1,16 @@
+# dependencies and build output
 node_modules/
 dist/
 .angular/
 coverage/
-patches/
 test-results/
 playwright-report/
+
+# received patches and chat context: never pushed
+patches/
+*.patch
+*.rej
+*.orig
+
+# secrets
 .env

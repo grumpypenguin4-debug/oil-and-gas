@@ -1,0 +1,17 @@
+{
+  "name": "oil-and-gas",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
+  "postCreateCommand": "if [ -f package-lock.json ]; then npm ci; fi && git config pull.rebase true",
+  "forwardPorts": [4200],
+  "portsAttributes": { "4200": { "label": "site", "onAutoForward": "notify" } },
+  "customizations": {
+    "codespaces": { "openFiles": ["docs/README.md"] },
+    "vscode": {
+      "extensions": [
+        "angular.ng-template",
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode"
+      ]
+    }
+  }
+}

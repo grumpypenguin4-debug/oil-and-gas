@@ -29,7 +29,7 @@
 3. ESLint + Prettier + سكربتات npm: `lint`, `test`, `build`, `e2e`, `test:all`.
 4. Vitest لوحدات Angular + Playwright لـ E2E (متصفح Chromium + جوال).
 5. GitHub Actions: تشغيل `node scripts/test-all.mjs` على كل push و PR.
-6. هيكل المجلدات كما في README، ومسارات فارغة لكل الصفحات + صفحة 404.
+6. هيكل المجلدات كما في `00-start/RULES.md`، ومسارات فارغة لكل الصفحات + صفحة 404.
 
 **الإنهاء:** `npm start` يعمل، `test-all` أخضر محلياً وفي CI، البناء ينتج ملفات ثابتة.
 
