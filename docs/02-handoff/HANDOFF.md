@@ -5,15 +5,15 @@
 
 ## الحالة الحالية
 - **المرحلة:** 1 (الأساس التقني) + الصفحة الرئيسية من التصميم
-- **آخر patch:** `0008-add-playwright.patch`
+- **آخر patch:** `0009-add-ci.patch`
 - **الفرع:** `main` (اسحب أولاً: `git pull --rebase origin main`)
 - **ما تم:** الوثائق كلها، سكربت الاختبارات، سكربت الـ patch، مهارة التصميم، تحديد المستودع، ملف `CLAUDE.md` المؤشر، دليل المطوّر في `docs/README.md`، رسالة البداية، إعداد Codespaces، سكربتا `pack-context` و `apply-patches`.
 - **التصميم:** مرجع الواجهة في `docs/06-design/README.md` والمصدر المرئي `docs/06-design/home.dc.html` (بانتظار اعتماد مسؤول المشروع).
 - **كود Angular:** مشروع Angular 22 (standalone، OnPush، SCSS، SSR/prerender) في الجذر. مكونات: `site-header`، `site-footer`، `department-card`، `news-card`، وصفحتا `home` و `not-found`. النصوص في `src/i18n/ar.json` والمحتوى في `src/content/ar/`. الألوان والخطوط في `src/styles/_tokens.scss`.
 
 ## الخطوة التالية (بالضبط)
-1. بقية المرحلة 1: GitHub Actions لتشغيل `test-all` على كل push و PR.
-2. تشغيل `npm run e2e` مرة في Codespaces (يلزم أولاً: `npx playwright install --with-deps chromium`).
+1. اختبار `npm run e2e` مرة في Codespaces (يلزم أولاً: `npx playwright install --with-deps chromium`) وانتظار أول تشغيل أخضر لـ CI في تبويب Actions.
+2. إنهاء المرحلة 1: التأكد من أن `npm start` و `test-all` أخضران محلياً وفي CI.
 3. مقارنة الصفحة الرئيسية بـ `docs/06-design/home.dc.html` وتصحيح الفروق.
 4. المرحلة 2: خط عربي مستضاف ذاتياً بدل Google Fonts، وقائمة جوال في الترويسة.
 5. W1: عند حسم الاستضافة أضف نطاق الموقع إلى `allowedHosts` في `angular.json`.
@@ -41,3 +41,4 @@
 | 2026-12-06 | 0006 | مشروع Angular والصفحة الرئيسية من التصميم |
 | 2026-12-06 | 0007 | ESLint (angular-eslint) وسكربت lint |
 | 2026-12-06 | 0008 | Playwright (سطح مكتب وجوال) وسكربت e2e، والسماح بـ localhost في allowedHosts |
+| 2026-12-06 | 0009 | GitHub Actions: تشغيل test-all على كل push و PR |

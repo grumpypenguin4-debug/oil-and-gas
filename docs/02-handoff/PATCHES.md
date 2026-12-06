@@ -13,3 +13,4 @@
 | 0006 | 0006-add-angular-site.patch | add angular site | 2026-12-06 |
 | 0007 | 0007-add-eslint.patch | add eslint | 2026-12-06 |
 | 0008 | 0008-add-playwright.patch | add playwright | 2026-12-06 |
+| 0009 | 0009-add-ci.patch | add ci | 2026-12-06 |
