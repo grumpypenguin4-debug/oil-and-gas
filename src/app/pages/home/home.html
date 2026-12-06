@@ -1,0 +1,56 @@
+<section id="top" class="hero">
+  <div class="hero__text">
+    <h1>{{ 'hero.title' | t }}</h1>
+    <p>{{ 'hero.text' | t }}</p>
+    <div class="hero__actions">
+      <a class="btn btn--primary" routerLink="/" fragment="admission">{{ 'hero.ctaAdmission' | t }}</a>
+      <a class="btn btn--outline" routerLink="/" fragment="departments">{{ 'hero.ctaDepartments' | t }}</a>
+    </div>
+  </div>
+  <div class="strata" role="img" [attr.aria-label]="'hero.artLabel' | t">
+    <div class="strata__layer strata__layer--1"></div>
+    <div class="strata__layer strata__layer--2"></div>
+    <div class="strata__layer strata__layer--oil"></div>
+    <div class="strata__layer strata__layer--3"></div>
+    <div class="strata__layer strata__layer--4"></div>
+    <div class="strata__well"></div>
+  </div>
+</section>
+
+<section id="about" class="section split">
+  <h2 class="section__title split__title">{{ 'about.title' | t }}</h2>
+  <div class="split__body split__body--muted">
+    <p>{{ 'about.p1' | t }}</p>
+    <p>{{ 'about.p2' | t }}</p>
+  </div>
+</section>
+
+<section id="departments" class="section section--white">
+  <div class="section__inner">
+    <h2 class="section__title section__title--spaced">{{ 'departments.title' | t }}</h2>
+    <div class="grid">
+      @for (d of departments; track d.id) {
+        <app-department-card [department]="d" />
+      }
+    </div>
+  </div>
+</section>
+
+<section id="admission" class="section split">
+  <h2 class="section__title split__title">{{ 'admission.title' | t }}</h2>
+  <div class="split__body">
+    <p class="split__lead">{{ 'admission.text' | t }}</p>
+    <a class="btn btn--dark" routerLink="/" fragment="contact">{{ 'admission.cta' | t }}</a>
+  </div>
+</section>
+
+<section id="news" class="section section--white">
+  <div class="section__inner">
+    <h2 class="section__title section__title--spaced">{{ 'news.title' | t }}</h2>
+    <div class="grid grid--news">
+      @for (n of news; track n.id) {
+        <app-news-card [item]="n" />
+      }
+    </div>
+  </div>
+</section>

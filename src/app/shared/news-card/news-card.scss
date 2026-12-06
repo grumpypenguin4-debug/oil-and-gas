@@ -1,0 +1,21 @@
+:host {
+  display: block;
+  flex: 1 1 300px;
+}
+
+.card {
+  padding-block-start: 20px;
+  border-block-start: 1px solid var(--ink);
+}
+
+.card__date {
+  margin: 0 0 8px;
+  font-size: 15px;
+  color: #4a5f6a;
+}
+
+h3 {
+  margin: 0 0 10px;
+  font-size: 23px;
+  line-height: 1.5;
+}

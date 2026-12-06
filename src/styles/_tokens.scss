@@ -1,0 +1,26 @@
+:root {
+  --ink: #0f2e3d;
+  --deep: #164154;
+  --sea: #2c6379;
+  --steel: #3f7a90;
+  --amber: #e8a33d;
+  --amber-text: #9a5b10;
+  --surface: #f5f7f8;
+  --white: #ffffff;
+  --line: #d5dee2;
+  --text-2: #3f5560;
+  --text-on-dark: #d3e0e6;
+  --layer-1: #1e4a5e;
+
+  --font-head: 'Amiri', serif;
+  --font-body: 'IBM Plex Sans Arabic', sans-serif;
+
+  --page-max: 1240px;
+  --gutter: 56px;
+}
+
+@media (max-width: 720px) {
+  :root {
+    --gutter: 20px;
+  }
+}
