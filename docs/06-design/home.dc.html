@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>الصفحة الرئيسية لمعهد الزاوية العالي</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<style>
+body{margin:0;background:#F5F7F8}
+a{color:#0F2E3D;text-decoration:none}
+a:hover{color:#9A5B10}
+a:focus-visible{outline:3px solid #E8A33D;outline-offset:3px}
+</style>
+</helmet>
+<div style="direction:rtl;font-family:'IBM Plex Sans Arabic',sans-serif;color:#0F2E3D;background:#F5F7F8;line-height:1.8">
+
+<header style="background:#fff;border-bottom:1px solid #D5DEE2;padding:16px 56px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">
+<a href="#top" style="display:flex;align-items:center;gap:14px;font-family:Amiri,serif;font-weight:700;font-size:20px;line-height:1.4">
+<span style="width:48px;height:48px;border:2px solid #0F2E3D;display:flex;align-items:center;justify-content:center;font-size:12px;font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:500" aria-label="مكان الشعار">[الشعار]</span>
+معهد الزاوية العالي<br>لعلوم وتقنيات النفط والغاز
+</a>
+<nav aria-label="القائمة الرئيسية" style="display:flex;flex-wrap:wrap;gap:28px;font-size:16px;font-weight:500">
+<a href="#about">عن المعهد</a><a href="#departments">الأقسام</a><a href="#admission">القبول</a><a href="#news">الأخبار</a><a href="#contact">التواصل</a>
+</nav>
+</header>
+
+<section id="top" style="background:#0F2E3D;color:#fff;padding:96px 56px;display:flex;flex-wrap:wrap;gap:56px;align-items:center">
+<div style="flex:1 1 480px;max-width:640px">
+<h1 style="margin:0 0 24px;font-family:Amiri,serif;font-weight:700;font-size:56px;line-height:1.35">تعليم عالٍ لخدمة قطاع الطاقة في ليبيا</h1>
+<p style="margin:0 0 36px;font-size:19px;color:#D3E0E6;max-width:540px">يعدّ معهد الزاوية العالي لعلوم وتقنيات النفط والغاز طلابه عبر أربعة أقسام تجمع بين الأساس العلمي والتدريب العملي.</p>
+<div style="display:flex;flex-wrap:wrap;gap:16px">
+<a href="#admission" style="background:#E8A33D;color:#0F2E3D;padding:14px 28px;font-weight:600;min-height:44px;box-sizing:border-box">شروط القبول</a>
+<a href="#departments" style="border:1.5px solid #fff;color:#fff;padding:14px 28px;font-weight:500;min-height:44px;box-sizing:border-box">تصفّح الأقسام</a>
+</div>
+</div>
+<div style="flex:1 1 320px;max-width:460px;position:relative;height:340px" role="img" aria-label="مقطع جيولوجي تتخلله بئر">
+<div style="position:absolute;inset-inline:0;top:0;height:60px;background:#1E4A5E"></div>
+<div style="position:absolute;inset-inline:0;top:60px;height:80px;background:#2C6379"></div>
+<div style="position:absolute;inset-inline:0;top:140px;height:50px;background:#E8A33D"></div>
+<div style="position:absolute;inset-inline:0;top:190px;height:90px;background:#3F7A90"></div>
+<div style="position:absolute;inset-inline:0;top:280px;height:60px;background:#164154"></div>
+<div style="position:absolute;inset-inline-start:62%;top:-24px;width:6px;height:310px;background:#fff"></div>
+</div>
+</section>
+
+<section id="about" style="padding:88px 56px;max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:56px">
+<h2 style="flex:1 1 260px;margin:0;font-family:Amiri,serif;font-size:38px;line-height:1.4">عن المعهد</h2>
+<div style="flex:2 1 460px;max-width:680px;font-size:18px;color:#3F5560">
+<p style="margin:0 0 18px">[نبذة المعهد: التأسيس، الرسالة، الرؤية. يضيفها مسؤول المشروع.]</p>
+<p style="margin:0">[فقرة عن المرافق والمختبرات والتدريب العملي.]</p>
+</div>
+</section>
+
+<section id="departments" style="background:#fff;border-block:1px solid #D5DEE2;padding:88px 56px">
+<div style="max-width:1240px;margin:0 auto">
+<h2 style="margin:0 0 48px;font-family:Amiri,serif;font-size:38px;line-height:1.4">أقسام المعهد</h2>
+<div style="display:flex;flex-wrap:wrap;gap:24px">
+<sc-for list="{{depts}}" as="d" hint-placeholder-count="4">
+<article style="flex:1 1 440px;border:1px solid #D5DEE2;border-top:5px solid {{d.color}};padding:32px;background:#F5F7F8">
+<h3 style="margin:0 0 12px;font-family:Amiri,serif;font-size:28px">{{d.name}}</h3>
+<p style="margin:0 0 20px;color:#3F5560;font-size:17px">{{d.text}}</p>
+<a href="#contact" style="font-weight:600;color:#9A5B10;display:inline-block;min-height:44px">تفاصيل القسم</a>
+</article>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section id="admission" style="padding:88px 56px;max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:56px">
+<h2 style="flex:1 1 260px;margin:0;font-family:Amiri,serif;font-size:38px;line-height:1.4">القبول والتسجيل</h2>
+<div style="flex:2 1 460px;max-width:680px">
+<p style="margin:0 0 20px;font-size:18px;color:#3F5560">[شروط القبول والمستندات المطلوبة ومواعيد التسجيل. يضيفها مسؤول المشروع.]</p>
+<a href="#contact" style="display:inline-block;background:#0F2E3D;color:#fff;padding:14px 28px;font-weight:600;min-height:44px;box-sizing:border-box">اسأل عن التسجيل</a>
+</div>
+</section>
+
+<section id="news" style="background:#fff;border-block:1px solid #D5DEE2;padding:88px 56px">
+<div style="max-width:1240px;margin:0 auto">
+<h2 style="margin:0 0 40px;font-family:Amiri,serif;font-size:38px;line-height:1.4">آخر الأخبار</h2>
+<div style="display:flex;flex-wrap:wrap;gap:32px">
+<sc-for list="{{news}}" as="n" hint-placeholder-count="3">
+<article style="flex:1 1 300px;border-top:1px solid #0F2E3D;padding-top:20px">
+<p style="margin:0 0 8px;font-size:15px;color:#4A5F6A">[التاريخ]</p>
+<h3 style="margin:0 0 10px;font-family:Amiri,serif;font-size:23px;line-height:1.5">{{n.title}}</h3>
+<a href="#news" style="font-weight:600;color:#9A5B10;display:inline-block;min-height:44px">اقرأ الخبر</a>
+</article>
+</sc-for>
+</div>
+</div>
+</section>
+
+<footer id="contact" style="background:#0F2E3D;color:#D3E0E6;padding:72px 56px">
+<div style="max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:48px;justify-content:space-between">
+<div style="flex:1 1 320px">
+<h2 style="margin:0 0 12px;font-family:Amiri,serif;font-size:30px;color:#fff">تواصل معنا</h2>
+<p style="margin:0">[العنوان: الزاوية، ليبيا]<br>[رقم الهاتف]<br>[البريد الإلكتروني]</p>
+</div>
+<div style="flex:1 1 280px">
+<p style="margin:0 0 8px;font-weight:600;color:#fff">الأقسام</p>
+<p style="margin:0">الهندسة الكيميائية<br>الهندسة النفطية<br>الهندسة البيئية<br>تقنية المعلومات</p>
+</div>
+</div>
+<p style="max-width:1240px;margin:48px auto 0;padding-top:24px;border-top:1px solid #2C6379;font-size:15px">© معهد الزاوية العالي لعلوم وتقنيات النفط والغاز</p>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2500}}'>
+class Component extends DCLogic {
+renderVals() {
+return {
+depts: [
+{name:'الهندسة الكيميائية',color:'#2C6379',text:'دراسة العمليات الكيميائية والتكرير والصناعات البتروكيماوية.'},
+{name:'الهندسة النفطية',color:'#E8A33D',text:'استكشاف المكامن وحفر الآبار وإنتاج النفط والغاز.'},
+{name:'الهندسة البيئية',color:'#3F7A90',text:'حماية البيئة في المنشآت النفطية ومعالجة الملوثات والمخلفات.'},
+{name:'تقنية المعلومات',color:'#164154',text:'البرمجة وقواعد البيانات والشبكات ونظم المعلومات لقطاع الطاقة.'}
+],
+news: [{title:'[عنوان الخبر الأول]'},{title:'[عنوان الخبر الثاني]'},{title:'[عنوان الخبر الثالث]'}]
+};
+}
+}
+</script>
+</body>
+</html>

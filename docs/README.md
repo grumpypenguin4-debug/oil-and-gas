@@ -198,6 +198,7 @@ git push
 | [01-plan/PLAN.md](01-plan/PLAN.md) | للجميع | الخطة الكاملة |
 | [05-decisions/DECISIONS.md](05-decisions/DECISIONS.md) | للجميع | ما تم اعتماده وما ينتظر |
 | [04-quality/QUALITY-ESSENTIALS.md](04-quality/QUALITY-ESSENTIALS.md) | للجميع | أساسيات الجودة |
+| [06-design/README.md](06-design/README.md) | للجميع | مرجع تصميم الموقع (ألوان، خطوط، مكونات) |
 | [03-guides/RUN.md](03-guides/RUN.md) | للمتقدم | أوامر التشغيل والبناء |
 | [03-guides/TESTING.md](03-guides/TESTING.md) | للمتقدم | تفاصيل الاختبارات |
 | [03-guides/CONVENTIONS.md](03-guides/CONVENTIONS.md) | للمتقدم | أعراف الكود و git |

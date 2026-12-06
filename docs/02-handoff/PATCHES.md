@@ -9,3 +9,4 @@
 | 0002 | 0002-repo-decisions.patch | repo decisions | 2026-12-05 |
 | 0003 | 0003-dev-guide.patch | dev guide | 2026-12-05 |
 | 0004 | 0004-verify-patches.patch | verify patches | 2026-12-05 |
+| 0005 | 0005-site-design.patch | add site design | 2026-12-06 |

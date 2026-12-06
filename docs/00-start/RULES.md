@@ -21,7 +21,7 @@
 6. لا ميزة جديدة بدون موافقة مسؤول المشروع. المعتمد فقط في [DECISIONS.md](../05-decisions/DECISIONS.md). ما في "قائمة الانتظار" لا يُحسم ولا يُنفذ.
 7. يجب أن ينجح `node scripts/test-all.mjs` قبل كل commit.
 8. كل patch يحدّث `HANDOFF.md` (الحالة، الخطوة التالية، سطر في السجل) و `PATCHES.md`.
-9. قبل أي عمل على الواجهة اقرأ مهارة التصميم: [SKILL.md](../skills/frontend-design/SKILL.md).
+9. قبل أي عمل على الواجهة اقرأ مرجع التصميم [README.md](../06-design/README.md) ثم مهارة التصميم: [SKILL.md](../skills/frontend-design/SKILL.md).
 10. مهمة صغيرة واحدة لكل patch. إن كانت المهمة كبيرة، قسّمها على عدة ردود.
 
 ## 3. صيغة كل رد (إلزامية)
