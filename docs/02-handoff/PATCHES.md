@@ -11,3 +11,4 @@
 | 0004 | 0004-verify-patches.patch | verify patches | 2026-12-05 |
 | 0005 | 0005-site-design.patch | add site design | 2026-12-06 |
 | 0006 | 0006-add-angular-site.patch | add angular site | 2026-12-06 |
+| 0007 | 0007-add-eslint.patch | add eslint | 2026-12-06 |

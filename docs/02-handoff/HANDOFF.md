@@ -5,14 +5,14 @@
 
 ## الحالة الحالية
 - **المرحلة:** 1 (الأساس التقني) + الصفحة الرئيسية من التصميم
-- **آخر patch:** `0006-add-angular-site.patch`
+- **آخر patch:** `0007-add-eslint.patch`
 - **الفرع:** `main` (اسحب أولاً: `git pull --rebase origin main`)
 - **ما تم:** الوثائق كلها، سكربت الاختبارات، سكربت الـ patch، مهارة التصميم، تحديد المستودع، ملف `CLAUDE.md` المؤشر، دليل المطوّر في `docs/README.md`، رسالة البداية، إعداد Codespaces، سكربتا `pack-context` و `apply-patches`.
 - **التصميم:** مرجع الواجهة في `docs/06-design/README.md` والمصدر المرئي `docs/06-design/home.dc.html` (بانتظار اعتماد مسؤول المشروع).
 - **كود Angular:** مشروع Angular 22 (standalone، OnPush، SCSS، SSR/prerender) في الجذر. مكونات: `site-header`، `site-footer`، `department-card`، `news-card`، وصفحتا `home` و `not-found`. النصوص في `src/i18n/ar.json` والمحتوى في `src/content/ar/`. الألوان والخطوط في `src/styles/_tokens.scss`.
 
 ## الخطوة التالية (بالضبط)
-1. بقية المرحلة 1: ESLint (سكربت `lint`)، Playwright (سكربت `e2e`)، GitHub Actions لتشغيل `test-all`.
+1. بقية المرحلة 1: Playwright (سكربت `e2e`)، ثم GitHub Actions لتشغيل `test-all`.
 2. مقارنة الصفحة الرئيسية بـ `docs/06-design/home.dc.html` وتصحيح الفروق.
 3. المرحلة 2: خط عربي مستضاف ذاتياً بدل Google Fonts، وقائمة جوال في الترويسة.
 4. لا تبنِ صفحات الأقسام والقبول والأخبار والتواصل قبل المرحلة 3.
@@ -38,3 +38,4 @@
 | 2026-12-05 | 0004 | تذكير تلقائي بالـ patches المنسية |
 | 2026-12-06 | 0005 | تصميم الموقع ومرجعه |
 | 2026-12-06 | 0006 | مشروع Angular والصفحة الرئيسية من التصميم |
+| 2026-12-06 | 0007 | ESLint (angular-eslint) وسكربت lint |
