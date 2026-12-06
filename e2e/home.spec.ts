@@ -1,0 +1,63 @@
+import { expect, test } from '@playwright/test';
+
+test.describe('الصفحة الرئيسية', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto('/');
+  });
+
+  test('اللغة عربية والاتجاه من اليمين لليسار', async ({ page }) => {
+    await expect(page.locator('html')).toHaveAttribute('lang', 'ar');
+    await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+  });
+
+  test('العنوان الرئيسي واسم المعهد ظاهران', async ({ page }) => {
+    await expect(page).toHaveTitle(/معهد الزاوية العالي/);
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('قطاع الطاقة');
+  });
+
+  test('الأقسام الأربعة والأخبار الثلاثة ظاهرة', async ({ page }) => {
+    await expect(page.locator('app-department-card')).toHaveCount(4);
+    await expect(page.locator('app-news-card')).toHaveCount(3);
+  });
+
+  test('لا يوجد تمرير أفقي للصفحة', async ({ page }) => {
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(overflow).toBeLessThanOrEqual(0);
+  });
+
+  test('رابط الأقسام ينقل إلى قسم الأقسام', async ({ page }) => {
+    await page.getByRole('navigation', { name: 'القائمة الرئيسية' }).getByRole('link', { name: 'الأقسام' }).click();
+    await expect(page).toHaveURL(/#departments$/);
+    await expect(page.locator('#departments')).toBeInViewport();
+  });
+
+  test('زر شروط القبول ينقل إلى قسم القبول', async ({ page }) => {
+    await page.getByRole('link', { name: 'شروط القبول' }).click();
+    await expect(page).toHaveURL(/#admission$/);
+    await expect(page.locator('#admission')).toBeInViewport();
+  });
+
+  test('أهداف الروابط والأزرار لا تقل عن 44 بكسل', async ({ page }) => {
+    for (const name of ['شروط القبول', 'تصفّح الأقسام', 'اسأل عن التسجيل']) {
+      const box = await page.getByRole('link', { name }).boundingBox();
+      expect(box?.height ?? 0, name).toBeGreaterThanOrEqual(44);
+    }
+  });
+});
+
+test.describe('صفحة غير موجودة', () => {
+  test('المسار المجهول يعرض رسالة 404 وزر العودة', async ({ page }) => {
+    await page.goto('/');
+    // التنقل داخل المتصفح: الاستضافة الثابتة (W1) هي التي تتولى الـ 404 على مستوى الخادم.
+    await page.evaluate(() => {
+      history.pushState({}, '', '/no-such-page');
+      dispatchEvent(new PopStateEvent('popstate'));
+    });
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('الصفحة غير موجودة');
+    await page.getByRole('link', { name: 'العودة إلى الرئيسية' }).click();
+    await expect(page).toHaveURL(/\/$/);
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('قطاع الطاقة');
+  });
+});
