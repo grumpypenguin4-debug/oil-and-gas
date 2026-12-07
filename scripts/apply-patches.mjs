@@ -54,6 +54,7 @@ pending.forEach((f, i) => {
 });
 
 // 4. apply in order
+const before = git('rev-parse HEAD');
 for (const f of pending) {
   process.stdout.write(`applying ${f} ... `);
   const r = spawnSync('git', ['am', '-3', '--keep-cr', join(dir, f)], { cwd: root, encoding: 'utf8' });
@@ -66,7 +67,18 @@ for (const f of pending) {
   console.log('ok');
 }
 
-// 5. quick tests
+// 5. install packages when a patch changed them (or none are installed yet)
+const changed = git(`diff --name-only ${before} HEAD`).split('\n');
+const depsChanged = changed.some((f) => f === 'package.json' || f === 'package-lock.json');
+if (depsChanged || !existsSync(join(root, 'node_modules'))) {
+  console.log('\ninstalling packages (npm ci) ...');
+  const i = spawnSync('npm', ['ci'], { cwd: root, stdio: 'inherit', shell: process.platform === 'win32' });
+  if (i.status !== 0) {
+    stop('npm ci failed. Copy the lines above and send them to the chat.');
+  }
+}
+
+// 6. quick tests
 console.log('\nrunning tests ...');
 const t = spawnSync('node', [join('scripts', 'test-all.mjs'), '--quick'], { cwd: root, stdio: 'inherit' });
 if (t.status !== 0) {

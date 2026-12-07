@@ -19,3 +19,4 @@
 | 0012 | 0012-site-logo-in-angular.patch | add logo to site | 2026-12-06 |
 | 0013 | 0013-add-institute-data.patch | add institute data | 2026-12-07 |
 | 0014 | 0014-self-host-fonts.patch | self host fonts | 2026-12-07 |
+| 0015 | 0015-apply-patches-install.patch | apply patches install | 2026-12-07 |

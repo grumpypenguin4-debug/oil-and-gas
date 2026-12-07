@@ -49,7 +49,7 @@ node scripts/make-patch.mjs         # ينشئ patches/NNNN-short-message.patch 
 ## تطبيق patch مستلم
 ضع الملفات في `patches/` ثم:
 ```bash
-node scripts/apply-patches.mjs      # يسحب، يطبّق الجديد فقط بالترتيب، ويختبر
+node scripts/apply-patches.mjs      # يسحب، يطبّق الجديد فقط بالترتيب، يثبّت الحزم إن تغيّرت، ويختبر
 git push
 ```
 يدوياً: `git am -3 patches/NNNN-title.patch` (وإن فشل: `git am --abort`).
