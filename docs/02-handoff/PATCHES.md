@@ -16,3 +16,4 @@
 | 0009 | 0009-add-ci.patch | add ci | 2026-12-06 |
 | 0010 | 0010-design-questions.patch | design questions | 2026-12-07 |
 | 0011 | 0011-site-logo.patch | add site logo | 2026-12-07 |
+| 0012 | 0012-site-logo-in-angular.patch | add logo to site | 2026-12-06 |

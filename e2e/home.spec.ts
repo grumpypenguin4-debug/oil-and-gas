@@ -61,3 +61,17 @@ test.describe('صفحة غير موجودة', () => {
     await expect(page.getByRole('heading', { level: 1 })).toContainText('قطاع الطاقة');
   });
 });
+
+test.describe('الشعار الرسمي', () => {
+  test('يظهر في الترويسة بارتفاع 64px وفي التذييل بارتفاع 96px', async ({ page }) => {
+    await page.goto('/');
+    const logos = page.getByRole('img', { name: 'شعار معهد الزاوية العالي' });
+    await expect(logos).toHaveCount(2);
+    for (const logo of await logos.all()) {
+      await expect(logo).toBeVisible();
+      expect(await logo.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+    }
+    expect((await logos.first().boundingBox())?.height).toBeCloseTo(64, 0);
+    expect((await logos.last().boundingBox())?.height).toBeCloseTo(96, 0);
+  });
+});
