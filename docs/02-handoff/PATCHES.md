@@ -15,3 +15,4 @@
 | 0008 | 0008-add-playwright.patch | add playwright | 2026-12-06 |
 | 0009 | 0009-add-ci.patch | add ci | 2026-12-06 |
 | 0010 | 0010-design-questions.patch | design questions | 2026-12-07 |
+| 0011 | 0011-site-logo.patch | add site logo | 2026-12-07 |
