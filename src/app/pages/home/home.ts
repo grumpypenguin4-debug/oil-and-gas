@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { DEPARTMENTS, NEWS } from '../../core/content';
+import { ADMISSION_DOCS, DEPARTMENTS, NEWS } from '../../core/content';
 import { TranslatePipe } from '../../core/i18n';
 import { DepartmentCard } from '../../shared/department-card/department-card';
 import { NewsCard } from '../../shared/news-card/news-card';
@@ -15,4 +15,5 @@ import { NewsCard } from '../../shared/news-card/news-card';
 export class Home {
   protected readonly departments = DEPARTMENTS;
   protected readonly news = NEWS;
+  protected readonly admissionDocs = ADMISSION_DOCS;
 }

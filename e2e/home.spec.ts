@@ -75,3 +75,25 @@ test.describe('الشعار الرسمي', () => {
     expect((await logos.last().boundingBox())?.height).toBeCloseTo(96, 0);
   });
 });
+
+test.describe('بيانات التواصل والقبول', () => {
+  test('التذييل يعرض الهاتفين والبريد كروابط', async ({ page }) => {
+    await page.goto('/');
+    const footer = page.locator('footer#contact');
+    await expect(footer.locator('a[href^="tel:"]')).toHaveCount(2);
+    await expect(footer.locator('a[href="mailto:zog@edu.ly"]')).toBeVisible();
+    await expect(footer).toContainText('الزاوية');
+  });
+
+  test('قسم القبول يعرض المستندات المطلوبة', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('#admission li')).toHaveCount(6);
+  });
+
+  test('لا توجد نصوص مؤقتة بين أقواس إلا التاريخ والأخبار', async ({ page }) => {
+    await page.goto('/');
+    const text = (await page.locator('app-home, app-site-footer').allInnerTexts()).join(' ');
+    const rest = text.replace(/\[التاريخ\]/g, '').replace(/\[عنوان الخبر[^\]]*\]/g, '');
+    expect(rest).not.toContain('[');
+  });
+});

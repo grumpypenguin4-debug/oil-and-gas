@@ -94,6 +94,18 @@
   color: var(--text-2);
 }
 
+.split__lead--tight {
+  margin-block-end: 8px !important;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.split__list {
+  margin: 0 0 20px;
+  padding-inline-start: 24px;
+  color: var(--text-2);
+}
+
 .section__title--spaced {
   margin-block-end: 48px;
 }

@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { DEPARTMENTS } from '../../core/content';
+import { CONTACT, DEPARTMENTS } from '../../core/content';
 import { TranslatePipe } from '../../core/i18n';
 
 @Component({
@@ -13,8 +13,22 @@ import { TranslatePipe } from '../../core/i18n';
         <div class="footer__col footer__col--wide">
           <img class="footer__logo" src="assets/logo.png" width="146" height="96" [alt]="'brand.logoAlt' | t" />
           <h2>{{ 'footer.contactTitle' | t }}</h2>
-          <p>
-            {{ 'footer.address' | t }}<br />{{ 'footer.phone' | t }}<br />{{ 'footer.email' | t }}
+          <p class="footer__line">{{ contact.address }}</p>
+          <p class="footer__line">
+            <span class="visually-hidden">{{ 'footer.phoneLabel' | t }}:</span>
+            @for (ph of contact.phones; track ph.tel; let last = $last) {
+              <a [href]="'tel:' + ph.tel"
+                ><bdi dir="ltr">{{ ph.label }}</bdi></a
+              >@if (!last) {
+                <span aria-hidden="true"> / </span>
+              }
+            }
+          </p>
+          <p class="footer__line">
+            <span class="visually-hidden">{{ 'footer.emailLabel' | t }}:</span>
+            <a [href]="'mailto:' + contact.email"
+              ><bdi dir="ltr">{{ contact.email }}</bdi></a
+            >
           </p>
         </div>
         <div class="footer__col">
@@ -32,4 +46,5 @@ import { TranslatePipe } from '../../core/i18n';
 })
 export class SiteFooter {
   protected readonly departments = DEPARTMENTS;
+  protected readonly contact = CONTACT;
 }

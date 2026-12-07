@@ -54,3 +54,20 @@
   border-block-start: 1px solid var(--sea);
   font-size: 15px;
 }
+
+.footer__line {
+  margin-block-end: 4px;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--white);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+
+    &:hover {
+      color: var(--amber);
+    }
+  }
+}

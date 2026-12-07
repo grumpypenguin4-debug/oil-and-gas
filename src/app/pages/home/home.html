@@ -40,6 +40,13 @@
   <h2 class="section__title split__title">{{ 'admission.title' | t }}</h2>
   <div class="split__body">
     <p class="split__lead">{{ 'admission.text' | t }}</p>
+    <p class="split__lead split__lead--tight">{{ 'admission.docs' | t }}</p>
+    <ul class="split__list">
+      @for (doc of admissionDocs; track doc) {
+        <li>{{ doc }}</li>
+      }
+    </ul>
+    <p class="split__lead">{{ 'admission.fees' | t }}</p>
     <a class="btn btn--dark" routerLink="/" fragment="contact">{{ 'admission.cta' | t }}</a>
   </div>
 </section>
