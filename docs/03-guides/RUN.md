@@ -11,7 +11,7 @@
 git clone <رابط-المستودع>
 cd <اسم-المجلد>
 npm ci                              # تثبيت الحزم بالضبط كما في package-lock
-npx playwright install chromium     # متصفح اختبارات E2E (مرة واحدة)
+npx playwright install --with-deps chromium     # متصفح اختبارات E2E ومكتباته (مرة واحدة)
 ```
 
 ## كل مرة قبل العمل
@@ -71,5 +71,5 @@ node scripts/pack-context.mjs [مجلدات أو ملفات إضافية]   # ي
 |---|---|
 | `npm ci` يفشل | احذف `node_modules` وتأكد من نسخة Node، ثم أعد |
 | المنفذ 4200 مشغول | `npm start -- --port 4300` |
-| Playwright لا يجد متصفحاً | `npx playwright install chromium` |
+| Playwright لا يجد متصفحاً أو يقول `libnspr4.so` ناقصة | `npx playwright install --with-deps chromium` (بدون `--with-deps` لا تُثبَّت مكتبات النظام) |
 | تعارض بعد pull | لا تستخدم `--force`. حل التعارض يدوياً ثم `git rebase --continue` |

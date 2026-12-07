@@ -5,14 +5,14 @@
 
 ## الحالة الحالية
 - **المرحلة:** 1 (الأساس التقني) + الصفحة الرئيسية من التصميم
-- **آخر patch:** `0015-apply-patches-install.patch`
+- **آخر patch:** `0016-playwright-deps.patch`
 - **الفرع:** `main` (اسحب أولاً: `git pull --rebase origin main`)
 - **ما تم:** الوثائق كلها، سكربت الاختبارات، سكربت الـ patch، مهارة التصميم، تحديد المستودع، ملف `CLAUDE.md` المؤشر، دليل المطوّر في `docs/README.md`، رسالة البداية، إعداد Codespaces، سكربتا `pack-context` و `apply-patches`.
 - **التصميم:** مرجع الواجهة في `docs/06-design/README.md` والمصدر المرئي `docs/06-design/home.dc.html` (بانتظار اعتماد مسؤول المشروع).
 - **كود Angular:** مشروع Angular 22 (standalone، OnPush، SCSS، SSR/prerender) في الجذر. مكونات: `site-header`، `site-footer`، `department-card`، `news-card`، وصفحتا `home` و `not-found`. النصوص في `src/i18n/ar.json` والمحتوى في `src/content/ar/`. الألوان والخطوط في `src/styles/_tokens.scss`.
 
 ## الخطوة التالية (بالضبط)
-1. اختبار `npm run e2e` مرة في Codespaces (يلزم أولاً: `npx playwright install --with-deps chromium`) وانتظار أول تشغيل أخضر لـ CI في تبويب Actions.
+1. تشغيل `npm run e2e` في Codespaces بعد `npx playwright install --with-deps chromium`، وانتظار أول تشغيل أخضر لـ CI في تبويب Actions.
 2. حسم وضع قسمي الهندسة الكيميائية وتقنية المعلومات (مذكوران في الخطة «غير مفعل»، 0 طلاب): يبقيان ظاهرين، أم يوسمان «قريباً»، أم يُخفيان.
 3. مقارنة الصفحة الرئيسية بـ `docs/06-design/home.dc.html` وتصحيح الفروق.
 4. المرحلة 2: قائمة جوال في الترويسة (يتطلب جواب Q8 أولاً)، ثم صفحة تجريبية للمكونات.
@@ -50,3 +50,4 @@
 | 2026-12-07 | 0013 | بيانات المعهد الحقيقية: التواصل والنبذة والقبول والأقسام |
 | 2026-12-07 | 0014 | استضافة الخطوط ذاتياً (@fontsource) وإزالة Google Fonts، والبناء صار يعمل دون إنترنت |
 | 2026-12-07 | 0015 | apply-patches يشغّل npm ci تلقائياً عند تغيّر package.json أو package-lock.json |
+| 2026-12-07 | 0016 | تثبيت مكتبات نظام Playwright (--with-deps) في RUN.md وفي إعداد Codespaces |

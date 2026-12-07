@@ -1,7 +1,7 @@
 {
   "name": "oil-and-gas",
   "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
-  "postCreateCommand": "if [ -f package-lock.json ]; then npm ci; fi && git config pull.rebase true",
+  "postCreateCommand": "if [ -f package-lock.json ]; then npm ci; fi && git config pull.rebase true && (npx playwright install --with-deps chromium || true)",
   "forwardPorts": [4200],
   "portsAttributes": { "4200": { "label": "site", "onAutoForward": "notify" } },
   "customizations": {
