@@ -97,3 +97,23 @@ test.describe('بيانات التواصل والقبول', () => {
     expect(rest).not.toContain('[');
   });
 });
+
+test.describe('الخطوط', () => {
+  test('كل الطلبات من نفس النطاق والخطوط المستضافة تُحمَّل', async ({ page }) => {
+    const external: string[] = [];
+    page.on('request', (req) => {
+      const url = new URL(req.url());
+      if (url.protocol.startsWith('http') && url.origin !== new URL(page.url() || 'http://localhost:4000').origin) {
+        external.push(req.url());
+      }
+    });
+    await page.goto('/');
+    await page.evaluate(() => document.fonts.ready);
+    expect(external).toEqual([]);
+    const loaded = await page.evaluate(() =>
+      [...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family),
+    );
+    expect(loaded.join(' ')).toContain('Amiri');
+    expect(loaded.join(' ')).toContain('IBM Plex Sans Arabic');
+  });
+});
