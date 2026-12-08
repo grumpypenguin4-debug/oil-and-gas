@@ -21,3 +21,4 @@
 | 0014 | 0014-self-host-fonts.patch | self host fonts | 2026-12-07 |
 | 0015 | 0015-apply-patches-install.patch | apply patches install | 2026-12-07 |
 | 0016 | 0016-playwright-deps.patch | playwright deps | 2026-12-07 |
+| 0017 | 0017-fix-e2e-tests.patch | fix e2e tests | 2026-12-08 |

@@ -71,8 +71,16 @@ test.describe('الشعار الرسمي', () => {
       await expect(logo).toBeVisible();
       expect(await logo.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
     }
-    expect((await logos.first().boundingBox())?.height).toBeCloseTo(64, 0);
-    expect((await logos.last().boundingBox())?.height).toBeCloseTo(96, 0);
+    // ارتفاع الصورة نفسها (بدون حشوة المربع الأبيض في التذييل)
+    const sizes = await logos.evaluateAll((imgs) =>
+      imgs.map((img) => {
+        const s = getComputedStyle(img);
+        return { height: parseFloat(s.height), padding: parseFloat(s.paddingTop) };
+      }),
+    );
+    expect(sizes[0].height).toBeCloseTo(64, 0);
+    expect(sizes[1].height).toBeCloseTo(96, 0);
+    expect(sizes[1].padding).toBe(8);
   });
 });
 
@@ -99,11 +107,12 @@ test.describe('بيانات التواصل والقبول', () => {
 });
 
 test.describe('الخطوط', () => {
-  test('كل الطلبات من نفس النطاق والخطوط المستضافة تُحمَّل', async ({ page }) => {
+  test('كل الطلبات من نفس النطاق والخطوط المستضافة تُحمَّل', async ({ page, baseURL }) => {
+    const origin = new URL(baseURL ?? 'http://localhost:4000').origin;
     const external: string[] = [];
     page.on('request', (req) => {
       const url = new URL(req.url());
-      if (url.protocol.startsWith('http') && url.origin !== new URL(page.url() || 'http://localhost:4000').origin) {
+      if (url.protocol.startsWith('http') && url.origin !== origin) {
         external.push(req.url());
       }
     });
