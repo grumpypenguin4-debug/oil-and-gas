@@ -23,7 +23,7 @@ import { TranslatePipe } from '../../core/i18n';
         (click)="toggle()"
       >
         <span class="menu-btn__bars" aria-hidden="true"></span>
-        {{ 'nav.menu' | t }}
+        <span class="visually-hidden">{{ 'nav.menu' | t }}</span>
       </button>
       <nav
         id="site-nav"

@@ -40,11 +40,14 @@
 }
 
 .menu-btn {
+  position: relative;
   display: none;
   align-items: center;
-  gap: 10px;
-  min-height: 44px;
-  padding: 0 16px;
+  justify-content: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
   background: var(--white);
   border: 1.5px solid var(--ink);
   color: var(--ink);
@@ -101,6 +104,22 @@
 }
 
 @media (max-width: 720px) {
+  .header {
+    flex-wrap: wrap;
+    gap: 8px 16px;
+  }
+
+  .brand {
+    flex: 1 1 0;
+    min-width: 0;
+    gap: 12px;
+    font-size: 16px;
+  }
+
+  .brand__logo {
+    flex: none;
+  }
+
   .menu-btn {
     display: inline-flex;
   }

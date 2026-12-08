@@ -138,7 +138,15 @@ test.describe('قائمة الجوال', () => {
     await expect(toggle).toBeVisible();
     await expect(toggle).toHaveAttribute('aria-expanded', 'false');
     await expect(nav).toBeHidden();
-    expect((await toggle.boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(44);
+    const box = (await toggle.boundingBox())!;
+    expect(box.height).toBeGreaterThanOrEqual(44);
+    expect(box.width).toBeGreaterThanOrEqual(44);
+
+    // الزر يجاور الشعار في الصف نفسه (لا يقع تحته)
+    const brand = (await page.getByRole('link', { name: 'الصفحة الرئيسية' }).boundingBox())!;
+    const dy = Math.abs(box.y + box.height / 2 - (brand.y + brand.height / 2));
+    expect(dy).toBeLessThan(brand.height / 2);
+    expect(box.x + box.width).toBeLessThanOrEqual(brand.x + 1);
 
     await toggle.click();
     await expect(toggle).toHaveAttribute('aria-expanded', 'true');
@@ -159,6 +167,18 @@ test.describe('قائمة الجوال', () => {
     await page.goto('/');
     await expect(page.getByRole('button', { name: 'القائمة', exact: true })).toBeHidden();
     await expect(page.getByRole('navigation', { name: 'القائمة الرئيسية' }).getByRole('link')).toHaveCount(5);
+  });
+
+  test('على أضيق جوال (320px) يبقى الزر ظاهراً بلا تمرير أفقي', async ({ page, isMobile }) => {
+    test.skip(!isMobile, 'خاص بالجوال');
+    await page.setViewportSize({ width: 320, height: 700 });
+    await page.goto('/');
+    const toggle = page.getByRole('button', { name: 'القائمة', exact: true });
+    await expect(toggle).toBeInViewport({ ratio: 1 });
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(overflow).toBeLessThanOrEqual(0);
   });
 
   test('لا تمرير أفقي والقائمة مفتوحة على الجوال', async ({ page, isMobile }) => {
