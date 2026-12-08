@@ -22,3 +22,4 @@
 | 0015 | 0015-apply-patches-install.patch | apply patches install | 2026-12-07 |
 | 0016 | 0016-playwright-deps.patch | playwright deps | 2026-12-07 |
 | 0017 | 0017-fix-e2e-tests.patch | fix e2e tests | 2026-12-08 |
+| 0018 | 0018-add-mobile-menu.patch | add mobile menu | 2026-12-08 |

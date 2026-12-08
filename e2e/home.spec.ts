@@ -28,6 +28,8 @@ test.describe('الصفحة الرئيسية', () => {
   });
 
   test('رابط الأقسام ينقل إلى قسم الأقسام', async ({ page }) => {
+    const toggle = page.getByRole('button', { name: 'القائمة', exact: true });
+    if (await toggle.isVisible()) await toggle.click();
     await page.getByRole('navigation', { name: 'القائمة الرئيسية' }).getByRole('link', { name: 'الأقسام' }).click();
     await expect(page).toHaveURL(/#departments$/);
     await expect(page.locator('#departments')).toBeInViewport();
@@ -124,5 +126,48 @@ test.describe('الخطوط', () => {
     );
     expect(loaded.join(' ')).toContain('Amiri');
     expect(loaded.join(' ')).toContain('IBM Plex Sans Arabic');
+  });
+});
+
+test.describe('قائمة الجوال', () => {
+  test('على الجوال: القائمة مغلقة، والزر يفتحها ويغلقها، والرابط يغلقها', async ({ page, isMobile }) => {
+    test.skip(!isMobile, 'خاص بالجوال');
+    await page.goto('/');
+    const toggle = page.getByRole('button', { name: 'القائمة', exact: true });
+    const nav = page.getByRole('navigation', { name: 'القائمة الرئيسية' });
+    await expect(toggle).toBeVisible();
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    await expect(nav).toBeHidden();
+    expect((await toggle.boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(44);
+
+    await toggle.click();
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    await expect(nav.getByRole('link')).toHaveCount(5);
+
+    await page.keyboard.press('Escape');
+    await expect(nav).toBeHidden();
+    await expect(toggle).toBeFocused();
+
+    await toggle.click();
+    await nav.getByRole('link', { name: 'الأخبار' }).click();
+    await expect(page).toHaveURL(/#news$/);
+    await expect(nav).toBeHidden();
+  });
+
+  test('على سطح المكتب: لا يظهر الزر والروابط ظاهرة', async ({ page, isMobile }) => {
+    test.skip(isMobile, 'خاص بسطح المكتب');
+    await page.goto('/');
+    await expect(page.getByRole('button', { name: 'القائمة', exact: true })).toBeHidden();
+    await expect(page.getByRole('navigation', { name: 'القائمة الرئيسية' }).getByRole('link')).toHaveCount(5);
+  });
+
+  test('لا تمرير أفقي والقائمة مفتوحة على الجوال', async ({ page, isMobile }) => {
+    test.skip(!isMobile, 'خاص بالجوال');
+    await page.goto('/');
+    await page.getByRole('button', { name: 'القائمة', exact: true }).click();
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(overflow).toBeLessThanOrEqual(0);
   });
 });
