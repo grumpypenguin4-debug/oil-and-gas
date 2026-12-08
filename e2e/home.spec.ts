@@ -191,3 +191,50 @@ test.describe('قائمة الجوال', () => {
     expect(overflow).toBeLessThanOrEqual(0);
   });
 });
+
+test.describe('صفحة مراجعة المكونات', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto('/components');
+  });
+
+  test('تُحمَّل بعنوانها وبوسم عدم الأرشفة', async ({ page }) => {
+    await expect(page).toHaveTitle('مراجعة المكونات');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('مراجعة المكونات');
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+  });
+
+  test('ألوان العينات تطابق قيم التصميم المكتوبة', async ({ page }) => {
+    const chips = await page.locator('.swatch__chip').evaluateAll((els) =>
+      els.map((el) => ({
+        hex: el.getAttribute('data-hex') ?? '',
+        rgb: getComputedStyle(el).backgroundColor,
+      })),
+    );
+    expect(chips).toHaveLength(12);
+    for (const { hex, rgb } of chips) {
+      const n = parseInt(hex.slice(1), 16);
+      expect(rgb, hex).toBe(`rgb(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255})`);
+    }
+  });
+
+  test('الأزرار الثلاثة والبطاقات ظاهرة وأهدافها 44px على الأقل', async ({ page }) => {
+    await expect(page.locator('app-department-card')).toHaveCount(4);
+    await expect(page.locator('app-news-card')).toHaveCount(1);
+    for (const name of ['زر رئيسي', 'زر داكن', 'زر بإطار']) {
+      const box = await page.getByRole('link', { name, exact: true }).boundingBox();
+      expect(box?.height ?? 0, name).toBeGreaterThanOrEqual(44);
+    }
+  });
+
+  test('لا تمرير أفقي', async ({ page }) => {
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(overflow).toBeLessThanOrEqual(0);
+  });
+
+  test('الصفحة الرئيسية لا تحمل وسم عدم الأرشفة', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+  });
+});

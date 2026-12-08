@@ -1,0 +1,82 @@
+<section class="section">
+  <div class="section__inner">
+    <h1 class="page-title">{{ 'components.title' | t }}</h1>
+    <p class="intro">{{ 'components.intro' | t }}</p>
+  </div>
+</section>
+
+<section class="section section--white" aria-labelledby="c-colors">
+  <div class="section__inner">
+    <h2 id="c-colors" class="section__title section__title--spaced">{{ 'components.colors' | t }}</h2>
+    <p class="note">{{ 'components.colorsNote' | t }}</p>
+    <ul class="swatches">
+      @for (s of swatches; track s.token) {
+        <li class="swatch">
+          <span class="swatch__chip" [style.background]="'var(' + s.token + ')'" [attr.data-hex]="s.hex"></span>
+          <span class="swatch__token"><bdi dir="ltr">{{ s.token }}</bdi></span>
+          <span class="swatch__hex"><bdi dir="ltr">{{ s.hex }}</bdi></span>
+          <span class="swatch__role">{{ 'components.roles.' + s.role | t }}</span>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="c-type">
+  <div class="section__inner">
+    <h2 id="c-type" class="section__title section__title--spaced">{{ 'components.typography' | t }}</h2>
+    @for (t of typeSamples; track t.key) {
+      <div class="type-row">
+        <span class="type-row__label">{{ 'components.type.' + t.key | t }} · {{ t.px }}px</span>
+        <p class="type-row__sample" [class.type-row__sample--head]="t.head" [style.font-size.px]="t.px">
+          {{ 'components.sample' | t }}
+        </p>
+      </div>
+    }
+  </div>
+</section>
+
+<section class="section section--white" aria-labelledby="c-buttons">
+  <div class="section__inner">
+    <h2 id="c-buttons" class="section__title section__title--spaced">{{ 'components.buttons' | t }}</h2>
+    <div class="panels">
+      <div class="panel">
+        <p class="panel__label">{{ 'components.onLight' | t }}</p>
+        <div class="row">
+          <a class="btn btn--dark" routerLink="/components">{{ 'components.btnDark' | t }}</a>
+          <a class="link-more" routerLink="/components">{{ 'components.linkMore' | t }}</a>
+        </div>
+      </div>
+      <div class="panel panel--dark">
+        <p class="panel__label">{{ 'components.onDark' | t }}</p>
+        <div class="row">
+          <a class="btn btn--primary" routerLink="/components">{{ 'components.btnPrimary' | t }}</a>
+          <a class="btn btn--outline" routerLink="/components">{{ 'components.btnOutline' | t }}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="c-cards">
+  <div class="section__inner">
+    <h2 id="c-cards" class="section__title section__title--spaced">{{ 'components.cards' | t }}</h2>
+    <h3 class="sub">{{ 'components.deptCards' | t }}</h3>
+    <div class="grid">
+      @for (d of departments; track d.id) {
+        <app-department-card [department]="d" />
+      }
+    </div>
+    <h3 class="sub">{{ 'components.newsCard' | t }}</h3>
+    <div class="grid grid--one">
+      <app-news-card [item]="newsItem" />
+    </div>
+  </div>
+</section>
+
+<section class="section section--white" aria-labelledby="c-hf">
+  <div class="section__inner">
+    <h2 id="c-hf" class="section__title section__title--spaced">{{ 'components.headerFooter' | t }}</h2>
+    <p class="note">{{ 'components.headerFooterText' | t }}</p>
+  </div>
+</section>
