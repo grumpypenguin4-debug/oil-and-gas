@@ -11,8 +11,25 @@
   border-block-start: 5px solid var(--sea);
 }
 
+.card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-block-end: 12px;
+}
+
+.badge {
+  padding: 2px 12px;
+  border: 1.5px solid var(--amber-text);
+  color: var(--amber-text);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
 h3 {
-  margin: 0 0 12px;
+  margin: 0;
   font-size: 28px;
   line-height: 1.35;
 }

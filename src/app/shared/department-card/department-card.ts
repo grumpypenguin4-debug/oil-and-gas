@@ -10,7 +10,12 @@ import { TranslatePipe } from '../../core/i18n';
   styleUrl: './department-card.scss',
   template: `
     <article class="card" [style.border-block-start-color]="department().color">
-      <h3>{{ department().name }}</h3>
+      <div class="card__head">
+        <h3>{{ department().name }}</h3>
+        @if (department().status === 'soon') {
+          <span class="badge">{{ 'departments.soon' | t }}</span>
+        }
+      </div>
       <p>{{ department().text }}</p>
       <a class="link-more" routerLink="/" fragment="contact">{{ 'departments.more' | t }}</a>
     </article>

@@ -238,3 +238,23 @@ test.describe('صفحة مراجعة المكونات', () => {
     await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
   });
 });
+
+test.describe('وسم «قريباً» على الأقسام غير المفعّلة', () => {
+  test('يظهر على الكيميائية وتقنية المعلومات فقط', async ({ page }) => {
+    await page.goto('/');
+    const cards = page.locator('app-department-card');
+    await expect(cards.locator('.badge')).toHaveCount(2);
+    for (const name of ['الهندسة الكيميائية', 'تقنية المعلومات']) {
+      await expect(cards.filter({ hasText: name }).locator('.badge')).toHaveText('قريباً');
+    }
+    for (const name of ['الهندسة النفطية', 'البيئة والسلامة المهنية']) {
+      await expect(cards.filter({ hasText: name }).locator('.badge')).toHaveCount(0);
+    }
+  });
+
+  test('لون نص الوسم هو كهرمان النص (تباين مناسب)', async ({ page }) => {
+    await page.goto('/');
+    const color = await page.locator('.badge').first().evaluate((el) => getComputedStyle(el).color);
+    expect(color).toBe('rgb(154, 91, 16)');
+  });
+});

@@ -8,6 +8,8 @@ export interface Department {
   name: string;
   color: string;
   text: string;
+  /** "soon" = القسم غير مفعّل بعد ويظهر بوسم «قريباً» */
+  status?: string;
 }
 
 export interface NewsItem {
