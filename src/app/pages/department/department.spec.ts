@@ -1,0 +1,42 @@
+import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { RouterTestingHarness } from '@angular/router/testing';
+import { DEPARTMENTS } from '../../core/content';
+import { DepartmentPage } from './department';
+
+describe('DepartmentPage', () => {
+  async function open(id: string) {
+    TestBed.configureTestingModule({
+      providers: [provideRouter([{ path: 'departments/:id', component: DepartmentPage }])],
+    });
+    const harness = await RouterTestingHarness.create();
+    await harness.navigateByUrl(`/departments/${id}`, DepartmentPage);
+    harness.detectChanges();
+    return harness.routeNativeElement as HTMLElement;
+  }
+
+  it('shows the name, about text, vision and mission of an active department', async () => {
+    const el = await open('petroleum');
+    const dept = DEPARTMENTS.find((d) => d.id === 'petroleum')!;
+    expect(el.querySelector('h1')?.textContent).toContain(dept.name);
+    expect(el.textContent).toContain(dept.vision);
+    expect(el.textContent).toContain(dept.mission);
+    expect(el.querySelector('.dept-hero .badge')).toBeNull();
+  });
+
+  it('shows the "soon" badge and the not-active note for an inactive department', async () => {
+    const el = await open('it');
+    expect(el.querySelector('.dept-hero .badge')?.textContent?.trim()).toBe('قريباً');
+    expect(el.querySelector('.dept-hero__note')).toBeTruthy();
+  });
+
+  it('lists the other three departments as cards', async () => {
+    const el = await open('chemical');
+    expect(el.querySelectorAll('app-department-card').length).toBe(3);
+  });
+
+  it('hides the goals block when the institute documents give none', async () => {
+    const el = await open('environmental');
+    expect(el.querySelectorAll('.pillar').length).toBe(2);
+  });
+});

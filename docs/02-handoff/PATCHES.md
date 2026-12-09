@@ -27,3 +27,4 @@
 | 0020 | 0020-components-page.patch | add components page | 2026-12-08 |
 | 0021 | 0021-approve-design.patch | approve design | 2026-12-08 |
 | 0022 | 0022-soon-badge.patch | add soon badge | 2026-12-08 |
+| 0023 | 0023-department-pages.patch | add department pages | 2026-12-09 |

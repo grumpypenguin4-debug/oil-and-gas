@@ -17,7 +17,7 @@ import { TranslatePipe } from '../../core/i18n';
         }
       </div>
       <p>{{ department().text }}</p>
-      <a class="link-more" routerLink="/" fragment="contact">{{ 'departments.more' | t }}</a>
+      <a class="link-more" [routerLink]="['/departments', department().id]">{{ 'departments.more' | t }}</a>
     </article>
   `,
 })

@@ -10,6 +10,12 @@ export interface Department {
   text: string;
   /** "soon" = القسم غير مفعّل بعد ويظهر بوسم «قريباً» */
   status?: string;
+  about: readonly string[];
+  vision: string;
+  mission: string;
+  /** قد يكون فارغاً إن لم تذكره وثائق المعهد لهذا القسم */
+  goals: string;
+  study: string;
 }
 
 export interface NewsItem {

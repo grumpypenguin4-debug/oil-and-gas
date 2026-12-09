@@ -3,7 +3,17 @@ import { provideRouter } from '@angular/router';
 import { Department } from '../../core/content';
 import { DepartmentCard } from './department-card';
 
-const base: Department = { id: 'x', name: 'قسم تجريبي', color: '#2C6379', text: 'وصف' };
+const base: Department = {
+  id: 'x',
+  name: 'قسم تجريبي',
+  color: '#2C6379',
+  text: 'وصف',
+  about: ['نبذة'],
+  vision: 'رؤية',
+  mission: 'رسالة',
+  goals: '',
+  study: 'دراسة',
+};
 
 describe('DepartmentCard', () => {
   async function render(department: Department) {
@@ -26,5 +36,10 @@ describe('DepartmentCard', () => {
   it('shows no badge for an active department', async () => {
     const el = await render(base);
     expect(el.querySelector('.badge')).toBeNull();
+  });
+
+  it('links "تفاصيل القسم" to the department page', async () => {
+    const el = await render({ ...base, id: 'petroleum' });
+    expect(el.querySelector('a.link-more')?.getAttribute('href')).toBe('/departments/petroleum');
   });
 });

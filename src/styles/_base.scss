@@ -131,3 +131,64 @@ h3 {
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+.split {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 56px;
+  max-width: var(--page-max);
+  margin-inline: auto;
+}
+
+.split__title {
+  flex: 1 1 260px;
+}
+
+.split__body {
+  flex: 2 1 460px;
+  max-width: 680px;
+  font-size: 18px;
+
+  p {
+    margin: 0 0 18px;
+  }
+
+  p:last-child {
+    margin-block-end: 0;
+  }
+}
+
+.split__body--muted {
+  color: var(--text-2);
+}
+
+.split__lead {
+  margin-block-end: 20px !important;
+  color: var(--text-2);
+}
+
+.split__lead--tight {
+  margin-block-end: 8px !important;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.split__list {
+  margin: 0 0 20px;
+  padding-inline-start: 24px;
+  color: var(--text-2);
+}
+
+.badge {
+  padding: 2px 12px;
+  border: 1.5px solid var(--amber-text);
+  color: var(--amber-text);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.badge--on-dark {
+  border-color: var(--amber);
+  color: var(--amber);
+}

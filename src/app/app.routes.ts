@@ -1,10 +1,21 @@
 import { Routes } from '@angular/router';
+import { DEPARTMENTS } from './core/content';
 
 export const routes: Routes = [
   {
     path: '',
     title: 'معهد الزاوية العالي لعلوم وتقنيات النفط والغاز',
     loadComponent: () => import('./pages/home/home').then((m) => m.Home),
+  },
+  {
+    path: 'departments/:id',
+    // معرّف غير معروف يسقط إلى صفحة 404
+    canMatch: [(_route, segments) => DEPARTMENTS.some((d) => d.id === segments[1]?.path)],
+    title: (route) => {
+      const name = DEPARTMENTS.find((d) => d.id === route.paramMap.get('id'))?.name;
+      return `${name} | معهد الزاوية العالي`;
+    },
+    loadComponent: () => import('./pages/department/department').then((m) => m.DepartmentPage),
   },
   {
     path: 'components',

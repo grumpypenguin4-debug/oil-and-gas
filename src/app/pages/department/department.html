@@ -1,0 +1,71 @@
+<section class="dept-hero">
+  <div class="dept-hero__inner">
+    <a class="dept-hero__back" routerLink="/" fragment="departments">{{ 'department.back' | t }}</a>
+    <div class="dept-hero__title">
+      <h1>{{ department().name }}</h1>
+      @if (isSoon()) {
+        <span class="badge badge--on-dark">{{ 'departments.soon' | t }}</span>
+      }
+    </div>
+    @if (isSoon()) {
+      <p class="dept-hero__note">{{ 'department.soonNote' | t }}</p>
+    }
+  </div>
+</section>
+
+<section class="section split" aria-labelledby="d-about">
+  <h2 id="d-about" class="section__title split__title">{{ 'department.about' | t }}</h2>
+  <div class="split__body split__body--muted">
+    @for (p of department().about; track p) {
+      <p>{{ p }}</p>
+    }
+  </div>
+</section>
+
+<section class="section section--white" aria-label="{{ 'department.vision' | t }} / {{ 'department.mission' | t }}">
+  <div class="section__inner pillars">
+    <article class="pillar" [style.border-block-start-color]="department().color">
+      <h2>{{ 'department.vision' | t }}</h2>
+      <p>{{ department().vision }}</p>
+    </article>
+    <article class="pillar" [style.border-block-start-color]="department().color">
+      <h2>{{ 'department.mission' | t }}</h2>
+      <p>{{ department().mission }}</p>
+    </article>
+    @if (department().goals) {
+      <article class="pillar" [style.border-block-start-color]="department().color">
+        <h2>{{ 'department.goals' | t }}</h2>
+        <p>{{ department().goals }}</p>
+      </article>
+    }
+  </div>
+</section>
+
+<section class="section split" aria-labelledby="d-study">
+  <h2 id="d-study" class="section__title split__title">{{ 'department.study' | t }}</h2>
+  <div class="split__body">
+    <p class="split__lead">{{ department().study }}</p>
+    <p class="split__lead">{{ 'department.studyNote' | t }}</p>
+  </div>
+</section>
+
+<section class="section section--white" aria-labelledby="d-cta">
+  <div class="section__inner cta">
+    <h2 id="d-cta" class="section__title">{{ 'department.cta' | t }}</h2>
+    <div class="cta__actions">
+      <a class="btn btn--dark" routerLink="/" fragment="admission">{{ 'department.ctaAdmission' | t }}</a>
+      <a class="link-more" [routerLink]="[]" fragment="contact">{{ 'department.ctaContact' | t }}</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="d-others">
+  <div class="section__inner">
+    <h2 id="d-others" class="section__title section__title--spaced">{{ 'department.others' | t }}</h2>
+    <div class="grid">
+      @for (d of others(); track d.id) {
+        <app-department-card [department]="d" />
+      }
+    </div>
+  </div>
+</section>

@@ -258,3 +258,87 @@ test.describe('وسم «قريباً» على الأقسام غير المفعّ
     expect(color).toBe('rgb(154, 91, 16)');
   });
 });
+
+const DEPARTMENT_PAGES = [
+  { id: 'chemical', name: 'الهندسة الكيميائية', soon: true, pillars: 3 },
+  { id: 'petroleum', name: 'الهندسة النفطية', soon: false, pillars: 3 },
+  { id: 'environmental', name: 'البيئة والسلامة المهنية', soon: false, pillars: 2 },
+  { id: 'it', name: 'تقنية المعلومات', soon: true, pillars: 3 },
+];
+
+test.describe('صفحات الأقسام', () => {
+  for (const d of DEPARTMENT_PAGES) {
+    test(`صفحة ${d.name}: العنوان والرؤية والرسالة والوسم`, async ({ page }) => {
+      await page.goto(`/departments/${d.id}`);
+      await expect(page).toHaveTitle(`${d.name} | معهد الزاوية العالي`);
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(d.name);
+      await expect(page.locator('.dept-hero .badge')).toHaveCount(d.soon ? 1 : 0);
+      await expect(page.locator('.pillar')).toHaveCount(d.pillars);
+      await expect(page.getByRole('heading', { name: 'الرؤية', level: 2 })).toBeVisible();
+      await expect(page.getByRole('heading', { name: 'الرسالة', level: 2 })).toBeVisible();
+      await expect(page.getByRole('heading', { name: 'الدراسة في القسم', level: 2 })).toBeVisible();
+      await expect(page.locator('app-department-card')).toHaveCount(3);
+      await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+    });
+  }
+
+  test('لا نصوص مؤقتة بين أقواس ولا تمرير أفقي في أي صفحة قسم', async ({ page }) => {
+    for (const d of DEPARTMENT_PAGES) {
+      await page.goto(`/departments/${d.id}`);
+      const text = await page.locator('main').innerText();
+      expect(text, d.id).not.toContain('[');
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      );
+      expect(overflow, d.id).toBeLessThanOrEqual(0);
+    }
+  });
+
+  test('«تفاصيل القسم» في الرئيسية تفتح صفحة القسم نفسه', async ({ page }) => {
+    await page.goto('/');
+    const card = page.locator('app-department-card').filter({ hasText: 'الهندسة النفطية' });
+    await card.getByRole('link', { name: 'تفاصيل القسم' }).click();
+    await expect(page).toHaveURL(/\/departments\/petroleum$/);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('الهندسة النفطية');
+  });
+
+  test('الانتقال من قسم إلى قسم آخر يحدّث الصفحة والوصف والعنوان', async ({ page }) => {
+    await page.goto('/');
+    const homeDescription = await page.locator('meta[name="description"]').getAttribute('content');
+
+    await page.goto('/departments/petroleum');
+    const petroleumDescription = await page.locator('meta[name="description"]').getAttribute('content');
+    expect(petroleumDescription).not.toBe(homeDescription);
+
+    await page.locator('app-department-card').filter({ hasText: 'البيئة والسلامة المهنية' })
+      .getByRole('link', { name: 'تفاصيل القسم' }).click();
+    await expect(page).toHaveURL(/\/departments\/environmental$/);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('البيئة والسلامة المهنية');
+    await expect(page).toHaveTitle(/البيئة والسلامة المهنية/);
+    expect(await page.locator('meta[name="description"]').getAttribute('content')).not.toBe(petroleumDescription);
+
+    await page.getByRole('link', { name: 'أقسام المعهد' }).click();
+    await expect(page).toHaveURL(/#departments$/);
+    expect(await page.locator('meta[name="description"]').getAttribute('content')).toBe(homeDescription);
+  });
+
+  test('معرّف قسم غير معروف يعرض صفحة 404', async ({ page }) => {
+    await page.goto('/');
+    await page.evaluate(() => {
+      history.pushState({}, '', '/departments/no-such-department');
+      dispatchEvent(new PopStateEvent('popstate'));
+    });
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('الصفحة غير موجودة');
+  });
+
+  test('أزرار الدعوة في صفحة القسم 44px على الأقل وتعمل', async ({ page }) => {
+    await page.goto('/departments/it');
+    for (const name of ['شروط القبول', 'تواصل معنا']) {
+      const box = await page.getByRole('link', { name, exact: true }).boundingBox();
+      expect(box?.height ?? 0, name).toBeGreaterThanOrEqual(44);
+    }
+    await page.getByRole('link', { name: 'شروط القبول', exact: true }).click();
+    await expect(page).toHaveURL(/\/#admission$/);
+    await expect(page.locator('#admission')).toBeInViewport();
+  });
+});

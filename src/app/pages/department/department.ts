@@ -1,0 +1,33 @@
+import { ChangeDetectionStrategy, Component, DestroyRef, computed, effect, inject } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { Meta } from '@angular/platform-browser';
+import { ActivatedRoute, RouterLink } from '@angular/router';
+import { map } from 'rxjs';
+import { DEPARTMENTS, Department } from '../../core/content';
+import { TranslatePipe } from '../../core/i18n';
+import { SITE_DESCRIPTION } from '../../core/site';
+import { DepartmentCard } from '../../shared/department-card/department-card';
+
+@Component({
+  selector: 'app-department-page',
+  imports: [RouterLink, TranslatePipe, DepartmentCard],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  styleUrl: './department.scss',
+  templateUrl: './department.html',
+})
+export class DepartmentPage {
+  private readonly id = toSignal(inject(ActivatedRoute).paramMap.pipe(map((p) => p.get('id'))));
+
+  /** المسار لا يطابق إلا معرّفاً معروفاً (انظر canMatch في app.routes.ts) */
+  protected readonly department = computed<Department>(
+    () => DEPARTMENTS.find((d) => d.id === this.id()) ?? DEPARTMENTS[0],
+  );
+  protected readonly others = computed(() => DEPARTMENTS.filter((d) => d.id !== this.department().id));
+  protected readonly isSoon = computed(() => this.department().status === 'soon');
+
+  constructor() {
+    const meta = inject(Meta);
+    effect(() => meta.updateTag({ name: 'description', content: this.department().about[0] }));
+    inject(DestroyRef).onDestroy(() => meta.updateTag({ name: 'description', content: SITE_DESCRIPTION }));
+  }
+}

@@ -1,0 +1,114 @@
+.dept-hero {
+  padding: 40px var(--gutter) 64px;
+  background: var(--ink);
+  color: var(--white);
+}
+
+.dept-hero__inner {
+  max-width: var(--page-max);
+  margin-inline: auto;
+}
+
+.dept-hero__back,
+.dept-hero__back:hover {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--text-on-dark);
+  font-weight: 500;
+}
+
+.dept-hero__back:hover {
+  color: var(--amber);
+}
+
+.dept-hero__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-block-start: 16px;
+
+  h1 {
+    margin: 0;
+    font-size: 56px;
+    line-height: 1.35;
+  }
+}
+
+.dept-hero__note {
+  max-width: 680px;
+  margin: 20px 0 0;
+  font-size: 19px;
+  color: var(--text-on-dark);
+}
+
+.section__title--spaced {
+  margin-block-end: 48px;
+}
+
+.pillars {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.pillar {
+  flex: 1 1 320px;
+  padding: 32px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-block-start: 5px solid var(--sea);
+
+  h2 {
+    margin: 0 0 12px;
+    font-size: 28px;
+    line-height: 1.35;
+  }
+
+  p {
+    margin: 0;
+    font-size: 17px;
+    color: var(--text-2);
+  }
+}
+
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+}
+
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+// ثلاث بطاقات في صف واحد على سطح المكتب
+.grid app-department-card {
+  flex: 1 1 280px;
+}
+
+@media (max-width: 720px) {
+  .dept-hero {
+    padding-block-end: 40px;
+  }
+
+  .dept-hero__title h1 {
+    font-size: 38px;
+  }
+
+  .section__title--spaced {
+    margin-block-end: 32px;
+  }
+}
