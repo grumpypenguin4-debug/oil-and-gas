@@ -53,5 +53,6 @@
     <button class="btn btn--dark" type="submit" [disabled]="state() === 'sending'">
       {{ (state() === 'sending' ? 'contactForm.sending' : 'contactForm.send') | t }}
     </button>
+    <p class="privacy"><a class="contact-link" routerLink="/privacy">{{ 'contactForm.privacy' | t }}</a></p>
   </form>
 }

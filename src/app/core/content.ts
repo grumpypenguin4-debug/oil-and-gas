@@ -2,6 +2,7 @@ import departmentsJson from '../../content/ar/departments.json';
 import aboutJson from '../../content/ar/about.json';
 import admissionJson from '../../content/ar/admission.json';
 import contactJson from '../../content/ar/contact.json';
+import privacyJson from '../../content/ar/privacy.json';
 
 export interface Department {
   id: string;
@@ -50,3 +51,11 @@ export interface About {
 }
 
 export const ABOUT: About = aboutJson;
+
+export interface Privacy {
+  /** تاريخ آخر تعديل للنص (YYYY-MM-DD) */
+  updated: string;
+  sections: readonly { title: string; paragraphs: readonly string[]; onlyWithForm?: boolean }[];
+}
+
+export const PRIVACY: Privacy = privacyJson;

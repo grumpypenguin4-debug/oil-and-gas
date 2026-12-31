@@ -1,11 +1,12 @@
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { ContactForm } from './contact-form';
 import { CONTACT_SENDER, ContactSender, sendToWeb3Forms } from './contact-sender';
 
 async function setup(sender: ContactSender) {
   TestBed.configureTestingModule({
     imports: [ContactForm],
-    providers: [{ provide: CONTACT_SENDER, useValue: sender }],
+    providers: [provideRouter([]), { provide: CONTACT_SENDER, useValue: sender }],
   });
   const fixture = TestBed.createComponent(ContactForm);
   document.body.append(fixture.nativeElement);

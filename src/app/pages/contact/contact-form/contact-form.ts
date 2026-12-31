@@ -7,6 +7,7 @@ import {
   inject,
   signal,
 } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { CONTACT } from '../../../core/content';
 import { TranslatePipe } from '../../../core/i18n';
 import { SITE } from '../../../core/site-config';
@@ -25,7 +26,7 @@ function check(name: FieldName, value: string): FieldError | undefined {
 /** نموذج رسالة إلى بريد المعهد عبر Web3Forms. بلا @angular/forms كبقية نماذج الموقع. */
 @Component({
   selector: 'app-contact-form',
-  imports: [TranslatePipe],
+  imports: [RouterLink, TranslatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './contact-form.scss',
   templateUrl: './contact-form.html',

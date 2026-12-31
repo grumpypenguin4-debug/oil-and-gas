@@ -1,0 +1,26 @@
+<app-page-hero
+  [title]="'privacyPage.title' | t"
+  [backLabel]="'privacyPage.back' | t"
+  [lead]="'privacyPage.lead' | t"
+/>
+
+@for (s of sections; track s.title; let i = $index; let last = $last) {
+  <section class="section" [attr.aria-labelledby]="'p-' + i">
+    <div class="split">
+      <h2 [id]="'p-' + i" class="section__title split__title">{{ s.title }}</h2>
+      <div class="split__body split__body--muted">
+        @for (p of s.paragraphs; track p) {
+          <p>{{ p }}</p>
+        }
+        @if (last) {
+          <p>
+            <a class="contact-link" [href]="'mailto:' + contact.email"
+              ><bdi dir="ltr">{{ contact.email }}</bdi></a
+            >
+          </p>
+          <p>{{ 'privacyPage.updated' | t }} {{ updated }}</p>
+        }
+      </div>
+    </div>
+  </section>
+}

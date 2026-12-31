@@ -14,7 +14,7 @@ describe('ContactPage', () => {
     const el = fixture.nativeElement as HTMLElement;
     expect(el.querySelector('h1')?.textContent).toBe('التواصل');
     expect(el.textContent).toContain(CONTACT.address);
-    const hrefs = Array.from(el.querySelectorAll('a.contact-link')).map((a) => a.getAttribute('href'));
+    const hrefs = Array.from(el.querySelectorAll('.facts a.contact-link')).map((a) => a.getAttribute('href'));
     expect(hrefs).toEqual(['tel:+218913607591', 'tel:+218913713211', 'mailto:zog@edu.ly']);
     expect(el.textContent).not.toContain('[');
     expect(el.textContent).not.toContain('ساعات');

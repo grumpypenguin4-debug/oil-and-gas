@@ -9,6 +9,7 @@ export const PUBLIC_PAGES = [
   '/admission',
   '/contact',
   '/news',
+  '/privacy',
   '/departments/chemical',
   '/departments/petroleum',
   '/departments/environmental',

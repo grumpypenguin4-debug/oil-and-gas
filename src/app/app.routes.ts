@@ -19,6 +19,11 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/contact/contact').then((m) => m.ContactPage),
   },
   {
+    path: 'privacy',
+    title: 'سياسة الخصوصية | معهد الزاوية العالي',
+    loadComponent: () => import('./pages/privacy/privacy').then((m) => m.PrivacyPage),
+  },
+  {
     path: 'news',
     title: 'الأخبار | معهد الزاوية العالي',
     loadComponent: () => import('./pages/news/news').then((m) => m.NewsPage),

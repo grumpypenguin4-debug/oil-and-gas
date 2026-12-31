@@ -1,10 +1,11 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { CONTACT, DEPARTMENTS } from '../../core/content';
 import { TranslatePipe } from '../../core/i18n';
 
 @Component({
   selector: 'app-site-footer',
-  imports: [TranslatePipe],
+  imports: [RouterLink, TranslatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './site-footer.scss',
   template: `
@@ -50,7 +51,10 @@ import { TranslatePipe } from '../../core/i18n';
           </p>
         </div>
       </div>
-      <p class="footer__copy">{{ 'footer.copyright' | t }}</p>
+      <div class="footer__copy">
+        <p>{{ 'footer.copyright' | t }}</p>
+        <a routerLink="/privacy">{{ 'footer.privacy' | t }}</a>
+      </div>
     </footer>
   `,
 })
