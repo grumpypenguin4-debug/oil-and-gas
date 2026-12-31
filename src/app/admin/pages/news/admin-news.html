@@ -1,0 +1,58 @@
+<div class="head">
+  <div>
+    <h1 class="admin-title">{{ 'news.title' | ta }}</h1>
+    <p class="admin-lead">{{ 'news.lead' | ta }}</p>
+  </div>
+  <a class="btn btn--dark" routerLink="/admin/news/new">{{ 'news.add' | ta }}</a>
+</div>
+
+<p class="status" id="news-status" role="status" tabindex="-1">
+  @if (done(); as key) {
+    {{ 'news.done.' + key | ta }}
+  }
+</p>
+
+@if (error(); as code) {
+  <p class="admin-alert" role="alert">{{ 'news.errors.' + code | ta }}</p>
+}
+
+@if (items(); as list) {
+  @if (list.length) {
+    <ul class="rows">
+      @for (n of list; track n.id) {
+        <li class="row">
+          <div class="row__text">
+            <h2 class="row__title">{{ n.title }}</h2>
+            <p class="row__meta">
+              {{ formatDate(n.date) }}
+              <span class="state" [class.state--on]="n.published">{{ (n.published ? 'news.published' : 'news.hidden') | ta }}</span>
+            </p>
+          </div>
+          @if (confirming() === n.id) {
+            <div class="row__confirm" role="group" [attr.aria-labelledby]="'confirm-' + n.id">
+              <p [id]="'confirm-' + n.id">{{ 'news.confirmRemove' | ta }}</p>
+              <button class="admin-btn admin-btn--danger" type="button" [disabled]="busy()" (click)="remove(n)">{{ 'news.confirmYes' | ta }}</button>
+              <button class="admin-btn" type="button" [id]="'cancel-' + n.id" [disabled]="busy()" (click)="cancelRemove(n)">{{ 'news.cancel' | ta }}</button>
+            </div>
+          } @else {
+            <div class="row__actions">
+              <a class="admin-btn" [routerLink]="['/admin/news', n.id]" [attr.aria-label]="('news.edit' | ta) + ': ' + n.title">{{ 'news.edit' | ta }}</a>
+              <button class="admin-btn" type="button" [disabled]="busy()" (click)="toggle(n)" [attr.aria-label]="((n.published ? 'news.hide' : 'news.publish') | ta) + ': ' + n.title">
+                {{ (n.published ? 'news.hide' : 'news.publish') | ta }}
+              </button>
+              <button class="admin-btn" type="button" [id]="'remove-' + n.id" [disabled]="busy()" (click)="askRemove(n)" [attr.aria-label]="('news.remove' | ta) + ': ' + n.title">
+                {{ 'news.remove' | ta }}
+              </button>
+            </div>
+          }
+        </li>
+      }
+    </ul>
+  } @else {
+    <p class="note">{{ 'news.empty' | ta }}</p>
+  }
+} @else if (error()) {
+  <button class="admin-btn" type="button" (click)="load()">{{ 'news.retry' | ta }}</button>
+} @else {
+  <p class="note">{{ 'news.loading' | ta }}</p>
+}

@@ -36,3 +36,4 @@
 | 0029 | 0029-performance-and-icons.patch | performance and icons | 2026-12-16 |
 | 0030 | 0030-admin-skeleton.patch | admin skeleton | 2026-12-20 |
 | 0031 | 0031-firebase-auth.patch | firebase auth | 2026-12-21 |
+| 0032 | 0032-add-news-management.patch | add news management | 2026-12-31 |

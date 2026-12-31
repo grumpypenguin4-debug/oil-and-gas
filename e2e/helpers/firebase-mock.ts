@@ -1,4 +1,5 @@
 import { Page } from '@playwright/test';
+import { FirestoreMock } from './firestore-mock';
 
 export type FirebaseMode = 'ok' | 'invalid' | 'too-many' | 'offline';
 
@@ -26,10 +27,10 @@ export function fakeIdToken(email: string): string {
 }
 
 /**
- * يعترض كل طلبات Google (Firebase Auth) في الاختبار، فلا يصل شيء إلى مشروعك الحقيقي ولا نحتاج إنترنت.
+ * يعترض كل طلبات Google (Firebase Auth وFirestore) في الاختبار، فلا يصل شيء إلى مشروعك الحقيقي ولا نحتاج إنترنت.
  * يعيد عدّاد الطلبات التي لم تكن متوقعة.
  */
-export async function mockFirebase(page: Page, mode: FirebaseMode, email = 'admin@zog.test') {
+export async function mockFirebase(page: Page, mode: FirebaseMode, email = 'admin@zog.test', firestore = new FirestoreMock()) {
   const unexpected: string[] = [];
   await page.route(/googleapis\.com|firebaseapp\.com|gstatic\.com|apis\.google\.com/, async (route) => {
     const url = route.request().url();
@@ -51,6 +52,7 @@ export async function mockFirebase(page: Page, mode: FirebaseMode, email = 'admi
       const t = fakeIdToken(email);
       return json(200, { access_token: t, id_token: t, expires_in: '3600', token_type: 'Bearer', refresh_token: 'refresh', user_id: 'u1', project_id: '134402563404' });
     }
+    if (url.startsWith('https://firestore.googleapis.com/') && (await firestore.handle(route))) return;
     unexpected.push(url);
     return json(400, { error: { code: 400, message: 'UNEXPECTED_IN_TEST' } });
   });

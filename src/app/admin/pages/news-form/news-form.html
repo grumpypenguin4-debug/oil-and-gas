@@ -1,0 +1,74 @@
+<a class="link-more" routerLink="/admin">{{ 'newsForm.back' | ta }}</a>
+<h1 class="admin-title">{{ (id ? 'newsForm.editTitle' : 'newsForm.newTitle') | ta }}</h1>
+
+@if (error(); as code) {
+  <p class="admin-alert" role="alert">{{ 'news.errors.' + code | ta }}</p>
+}
+
+@if (ready()) {
+  <form class="form" (submit)="$event.preventDefault(); save()" novalidate>
+    <div class="field">
+      <label for="title">{{ 'newsForm.title' | ta }}</label>
+      <input
+        id="title"
+        name="title"
+        type="text"
+        autocomplete="off"
+        [attr.maxlength]="limits.title"
+        [value]="values().title"
+        (input)="onInput('title', $event)"
+        [attr.aria-invalid]="errors().title ? 'true' : null"
+        [attr.aria-describedby]="errors().title ? 'title-hint title-error' : 'title-hint'"
+      />
+      <p class="field__hint" id="title-hint">{{ 'newsForm.titleHint' | ta }}</p>
+      @if (errors().title; as key) {
+        <p class="field__error" id="title-error">{{ key | ta }}</p>
+      }
+    </div>
+
+    <div class="field field--date">
+      <label for="date">{{ 'newsForm.date' | ta }}</label>
+      <input
+        id="date"
+        name="date"
+        type="date"
+        [value]="values().date"
+        (input)="onInput('date', $event)"
+        [attr.aria-invalid]="errors().date ? 'true' : null"
+        [attr.aria-describedby]="errors().date ? 'date-error' : null"
+      />
+      @if (errors().date; as key) {
+        <p class="field__error" id="date-error">{{ key | ta }}</p>
+      }
+    </div>
+
+    <div class="field">
+      <label for="body">{{ 'newsForm.body' | ta }}</label>
+      <textarea
+        id="body"
+        name="body"
+        rows="12"
+        [attr.maxlength]="limits.body"
+        [value]="values().body"
+        (input)="onInput('body', $event)"
+        [attr.aria-invalid]="errors().body ? 'true' : null"
+        [attr.aria-describedby]="errors().body ? 'body-hint body-error' : 'body-hint'"
+      ></textarea>
+      <p class="field__hint" id="body-hint">{{ 'newsForm.bodyHint' | ta }}</p>
+      @if (errors().body; as key) {
+        <p class="field__error" id="body-error">{{ key | ta }}</p>
+      }
+    </div>
+
+    <label class="check">
+      <input type="checkbox" name="published" [checked]="values().published" (change)="onPublished($event)" />
+      <span>{{ 'newsForm.published' | ta }}</span>
+    </label>
+
+    <button class="btn btn--dark" type="submit" [disabled]="saving()" [attr.aria-busy]="saving()">
+      {{ (saving() ? 'newsForm.saving' : 'newsForm.save') | ta }}
+    </button>
+  </form>
+} @else if (!error()) {
+  <p class="note">{{ 'newsForm.loading' | ta }}</p>
+}

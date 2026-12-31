@@ -1,5 +1,12 @@
 import { Routes } from '@angular/router';
 import { lazyGuard } from '../core/lazy-guard';
+import type { AdminNewsForm } from './pages/news-form/news-form';
+
+const newsForm = {
+  loadComponent: () => import('./pages/news-form/news-form').then((m) => m.AdminNewsForm),
+  // النموذج نفسه يقرر: يسأل قبل الخروج إن وُجدت تعديلات غير محفوظة
+  canDeactivate: [(form: AdminNewsForm) => form.canLeave()],
+};
 
 /**
  * مسارات اللوحة. كل ما فيها كسول (مكونات وحرّاس) حتى لا يتحمّل زوار الموقع شيئاً منها.
@@ -26,6 +33,8 @@ export const ADMIN_ROUTES: Routes = [
             title: 'لوحة التحكم | معهد الزاوية العالي',
             loadComponent: () => import('./pages/news/admin-news').then((m) => m.AdminNews),
           },
+          { path: 'news/new', title: 'خبر جديد | لوحة التحكم', ...newsForm },
+          { path: 'news/:id', title: 'تعديل خبر | لوحة التحكم', ...newsForm },
         ],
       },
       { path: '**', redirectTo: '' },

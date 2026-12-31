@@ -1,3 +1,5 @@
+import { FIREBASE_PROJECT_ID } from '../../core/news/firestore-project';
+
 /**
  * إعدادات اتصال تطبيق الويب بمشروع Firebase `zog-institute`.
  * هذه القيم ليست أسراراً (تظهر في أي موقع يستعمل Firebase). الحماية الفعلية في قواعد الأمان
@@ -7,7 +9,7 @@
 export const FIREBASE_CONFIG = {
   apiKey: 'AIzaSyAZYPtcN6RGWf5KOBxBZUY6_enZUJLyANE',
   authDomain: 'zog-institute.firebaseapp.com',
-  projectId: 'zog-institute',
+  projectId: FIREBASE_PROJECT_ID,
   storageBucket: 'zog-institute.firebasestorage.app',
   messagingSenderId: '134402563404',
   appId: '1:134402563404:web:a1f845beb29ba8ff45c3e9',

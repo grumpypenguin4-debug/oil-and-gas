@@ -87,10 +87,20 @@
     background: var(--surface);
   }
 
+  &:disabled {
+    opacity: 0.7;
+    cursor: progress;
+  }
+
   &:focus-visible {
     outline: 3px solid var(--focus-ring);
     outline-offset: 3px;
   }
+}
+
+.admin-btn--danger {
+  border-color: var(--amber-text);
+  color: var(--amber-text);
 }
 
 button.btn {
