@@ -55,13 +55,16 @@
   </div>
 </section>
 
-<section id="news" class="section section--white">
-  <div class="section__inner">
-    <h2 class="section__title section__title--spaced">{{ 'news.title' | t }}</h2>
-    <div class="grid grid--news">
-      @for (n of news; track n.id) {
-        <app-news-card [item]="n" />
-      }
+@if (news().length) {
+  <section id="news" class="section section--white">
+    <div class="section__inner">
+      <h2 class="section__title section__title--spaced">{{ 'news.title' | t }}</h2>
+      <div class="grid grid--news">
+        @for (n of news(); track n.id) {
+          <app-news-card [item]="n" />
+        }
+      </div>
+      <a class="link-more news-all" routerLink="/news">{{ 'news.all' | t }}</a>
     </div>
-  </div>
-</section>
+  </section>
+}

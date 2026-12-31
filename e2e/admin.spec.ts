@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './helpers/test';
 import { mockFirebase } from './helpers/firebase-mock';
 
 test.describe('لوحة التحكم /admin (الهيكل)', () => {

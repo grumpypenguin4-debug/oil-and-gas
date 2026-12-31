@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './helpers/test';
 
 test.describe('الصفحة الرئيسية', () => {
   test.beforeEach(async ({ page }) => {
@@ -15,9 +15,9 @@ test.describe('الصفحة الرئيسية', () => {
     await expect(page.getByRole('heading', { level: 1 })).toContainText('قطاع الطاقة');
   });
 
-  test('الأقسام الأربعة والأخبار الثلاثة ظاهرة', async ({ page }) => {
+  test('الأقسام الأربعة ظاهرة، وقسم الأخبار مخفي ما دام لا خبر منشوراً', async ({ page }) => {
     await expect(page.locator('app-department-card')).toHaveCount(4);
-    await expect(page.locator('app-news-card')).toHaveCount(3);
+    await expect(page.locator('#news')).toHaveCount(0);
   });
 
   test('لا يوجد تمرير أفقي للصفحة', async ({ page }) => {
@@ -103,21 +103,20 @@ test.describe('بيانات التواصل والقبول', () => {
     await expect(page.locator('#admission li')).toHaveCount(9);
   });
 
-  test('لا توجد نصوص مؤقتة بين أقواس إلا التاريخ والأخبار', async ({ page }) => {
+  test('لا توجد نصوص مؤقتة بين أقواس', async ({ page }) => {
     await page.goto('/');
     const text = (await page.locator('app-home, app-site-footer').allInnerTexts()).join(' ');
-    const rest = text.replace(/\[التاريخ\]/g, '').replace(/\[عنوان الخبر[^\]]*\]/g, '');
-    expect(rest).not.toContain('[');
+    expect(text).not.toContain('[');
   });
 });
 
 test.describe('الخطوط', () => {
-  test('كل الطلبات من نفس النطاق والخطوط المستضافة تُحمَّل', async ({ page, baseURL }) => {
+  test('كل الطلبات من نفس النطاق (عدا قراءة الأخبار) والخطوط المستضافة تُحمَّل', async ({ page, baseURL }) => {
     const origin = new URL(baseURL ?? 'http://localhost:4000').origin;
     const external: string[] = [];
     page.on('request', (req) => {
       const url = new URL(req.url());
-      if (url.protocol.startsWith('http') && url.origin !== origin) {
+      if (url.protocol.startsWith('http') && url.origin !== origin && url.origin !== 'https://firestore.googleapis.com') {
         external.push(req.url());
       }
     });
@@ -161,7 +160,7 @@ test.describe('قائمة الجوال', () => {
 
     await toggle.click();
     await nav.getByRole('link', { name: 'الأخبار' }).click();
-    await expect(page).toHaveURL(/#news$/);
+    await expect(page).toHaveURL(/\/news$/);
     await expect(nav).toBeHidden();
   });
 

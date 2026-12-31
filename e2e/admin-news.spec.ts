@@ -1,7 +1,8 @@
 import AxeBuilder from '@axe-core/playwright';
-import { Page, expect, test } from '@playwright/test';
+import { Page } from '@playwright/test';
 import { mockFirebase } from './helpers/firebase-mock';
 import { FirestoreMock } from './helpers/firestore-mock';
+import { expect, test } from './helpers/test';
 
 const SEED = [
   { id: 'old', title: 'خبر قديم', date: '2026-01-05', body: 'نص قديم', published: true },

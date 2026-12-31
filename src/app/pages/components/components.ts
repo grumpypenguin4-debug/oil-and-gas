@@ -1,8 +1,9 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, inject } from '@angular/core';
 import { Meta } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
-import { DEPARTMENTS, NEWS } from '../../core/content';
-import { TranslatePipe } from '../../core/i18n';
+import { DEPARTMENTS } from '../../core/content';
+import { TranslatePipe, translate } from '../../core/i18n';
+import { NewsSummary } from '../../core/news/news';
 import { DepartmentCard } from '../../shared/department-card/department-card';
 import { NewsCard } from '../../shared/news-card/news-card';
 
@@ -52,7 +53,12 @@ export class Components {
   ];
 
   protected readonly departments = DEPARTMENTS;
-  protected readonly newsItem = NEWS[0];
+  protected readonly newsItem: NewsSummary = {
+    id: 'sample',
+    title: translate('components.newsSample'),
+    date: '2026-12-31',
+    createdAt: 0,
+  };
 
   constructor() {
     const meta = inject(Meta);

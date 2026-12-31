@@ -1,0 +1,29 @@
+@if (article(); as a) {
+  <app-page-hero [title]="a.title" [backLabel]="'newsPage.all' | t" backLink="/news" [lead]="date()" />
+  <section class="section">
+    <div class="section__inner">
+      <div class="article">
+        @for (p of paragraphs(); track $index) {
+          <p>{{ p }}</p>
+        }
+      </div>
+    </div>
+  </section>
+} @else {
+  <app-page-hero [title]="'newsPage.title' | t" [backLabel]="'newsPage.all' | t" backLink="/news" />
+  <section class="section">
+    <div class="section__inner">
+      @switch (state()) {
+        @case ('missing') {
+          <p class="note" role="alert">{{ 'newsPage.missing' | t }}</p>
+        }
+        @case ('failed') {
+          <p class="note" role="alert">{{ 'newsPage.failed' | t }}</p>
+        }
+        @default {
+          <p class="note">{{ 'newsPage.loadingOne' | t }}</p>
+        }
+      }
+    </div>
+  </section>
+}

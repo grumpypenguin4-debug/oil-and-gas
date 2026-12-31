@@ -10,7 +10,7 @@ import { RouterLink } from '@angular/router';
   template: `
     <section class="page-hero">
       <div class="page-hero__inner">
-        <a class="page-hero__back" routerLink="/" [fragment]="backFragment()">{{ backLabel() }}</a>
+        <a class="page-hero__back" [routerLink]="backLink()" [fragment]="backFragment()">{{ backLabel() }}</a>
         <div class="page-hero__title">
           <h1>{{ title() }}</h1>
           <ng-content select="[badge]" />
@@ -25,6 +25,7 @@ import { RouterLink } from '@angular/router';
 export class PageHero {
   readonly title = input.required<string>();
   readonly backLabel = input.required<string>();
+  readonly backLink = input('/');
   readonly backFragment = input<string>();
   readonly lead = input<string>();
 }

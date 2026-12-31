@@ -5,16 +5,16 @@
 
 ## الحالة الحالية
 - **المرحلة:** 1 (الأساس التقني) + الصفحة الرئيسية من التصميم
-- **آخر patch:** `0032-add-news-management.patch`
+- **آخر patch:** `0033-show-published-news.patch`
 - **الفرع:** `main` (اسحب أولاً: `git pull --rebase origin main`)
 - **ما تم:** الوثائق كلها، سكربت الاختبارات، سكربت الـ patch، مهارة التصميم، تحديد المستودع، ملف `CLAUDE.md` المؤشر، دليل المطوّر في `docs/README.md`، رسالة البداية، إعداد Codespaces، سكربتا `pack-context` و `apply-patches`.
 - **التصميم:** مرجع الواجهة في `docs/06-design/README.md` والمصدر المرئي `docs/06-design/home.dc.html` (**معتمد** بتاريخ 2026-12-08).
-- **كود Angular:** مشروع Angular 22 (standalone، OnPush، SCSS، SSR/prerender) في الجذر. مكونات: `site-header`، `site-footer`، `department-card`، `news-card`، وصفحات `home` و `not-found` و `components` و `admission` و `about` و `contact` و `department` (واحدة لكل قسم عبر `/departments/:id`). النصوص في `src/i18n/ar.json` والمحتوى في `src/content/ar/`. الألوان والخطوط في `src/styles/_tokens.scss`.
+- **كود Angular:** مشروع Angular 22 (standalone، OnPush، SCSS، SSR/prerender) في الجذر. مكونات: `site-header`، `site-footer`، `department-card`، `news-card`، وصفحات `home` و `not-found` و `components` و `admission` و `about` و `contact` و `news` و `news-article` و `department` (واحدة لكل قسم عبر `/departments/:id`). النصوص في `src/i18n/ar.json` والمحتوى في `src/content/ar/`. الألوان والخطوط في `src/styles/_tokens.scss`.
 
 ## الخطوة التالية (بالضبط)
-1. **لوحة التحكم:** إدارة الأخبار جاهزة في `/admin` (إضافة وتعديل وحذف ونشر وإخفاء). الباقي في الكود: قراءة الرئيسية وصفحة الأخبار من Firestore، ثم أداة تصدير الأخبار.
+1. **لوحة التحكم:** إدارة الأخبار جاهزة في `/admin` (إضافة وتعديل وحذف ونشر وإخفاء). الموقع يقرأ المنشور منها في الرئيسية و`/news` و`/news/:id`. الباقي في الكود: أداة تصدير الأخبار.
 2. **النشر على Cloudflare Pages** (قرار 2026-12-20): إعداد البناء `npm run build` ومجلد الإخراج `dist/oil-and-gas/browser`، وNode 22. بعد معرفة النطاق: أضفه إلى Authorized domains في Firebase، و`allowedHosts` في `angular.json`، و`sitemap.xml` وسطر `Sitemap:` في `public/robots.txt`. اختبار الدخول الحقيقي يتم على النطاق المنشور.
-3. الإطلاق في 24 ديسمبر كما هو (الأخبار بالأقواس المؤقتة)، ولوحة التحكم بعده على مراحل (لا تؤخر الإطلاق).
+3. الأخبار المؤقتة بالأقواس حُذفت: قسم الأخبار في الرئيسية يختفي وحده ما دام لا خبر منشوراً.
 4. فحص على جوال حقيقي وبقارئ شاشة (مسؤول المشروع).
 5. ما ينقص ويلزم مصدراً: ساعات الدوام، مواعيد التسجيل، مبالغ الرسوم، صور المعهد الرسمية، حسابات التواصل الاجتماعي.
 6. قاعدة المحتوى: كل نص عن المعهد من وثائقه الرسمية، ويُحدَّث `docs/05-decisions/CONTENT-SOURCES.md` مع كل نص جديد.
@@ -68,3 +68,4 @@
 | 2026-12-20 | 0030 | هيكل لوحة التحكم `/admin`: دخول بحدّ AuthPort، حارس مسارات، تخطيط بنمط المعهد، noindex وحجب في robots، مسارات كسولة بلا أثر على الزوار، ودليل إعداد Firebase |
 | 2026-12-21 | 0031 | ربط الدخول بـ Firebase Authentication (initializeAuth، بريد وكلمة مرور)، قواعد Firestore، واختبارات الدخول الحقيقي بطلبات Google معترَضة، وتحديث دليل الإعداد |
 | 2026-12-31 | 0032 | إدارة الأخبار في `/admin`: طبقة تخزين `NewsStore` فوق Firestore (نسخة lite)، قائمة بنشر وإخفاء وحذف بتأكيد، نموذج إضافة وتعديل، وأخبار تجريبية للتطوير المحلي |
+| 2026-12-31 | 0033 | الموقع يقرأ الأخبار المنشورة: الرئيسية (آخر ثلاثة)، وصفحة `/news`، وصفحة الخبر `/news/:id`. حذف الأخبار المؤقتة، وإصلاح `_redirects` (كانت `/admin` تفتح صفحة 404 على Cloudflare Pages) |

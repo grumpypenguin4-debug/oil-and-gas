@@ -19,6 +19,16 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/contact/contact').then((m) => m.ContactPage),
   },
   {
+    path: 'news',
+    title: 'الأخبار | معهد الزاوية العالي',
+    loadComponent: () => import('./pages/news/news').then((m) => m.NewsPage),
+  },
+  {
+    path: 'news/:id',
+    title: 'الأخبار | معهد الزاوية العالي',
+    loadComponent: () => import('./pages/news-article/news-article').then((m) => m.NewsArticlePage),
+  },
+  {
     path: 'admission',
     title: 'القبول والتسجيل | معهد الزاوية العالي',
     loadComponent: () => import('./pages/admission/admission').then((m) => m.AdmissionPage),

@@ -1,7 +1,9 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, afterNextRender, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { ADMISSION, DEPARTMENTS, NEWS } from '../../core/content';
+import { ADMISSION, DEPARTMENTS } from '../../core/content';
 import { TranslatePipe } from '../../core/i18n';
+import { NewsSummary } from '../../core/news/news';
+import { NEWS_READER } from '../../core/news/news-reader';
 import { DepartmentCard } from '../../shared/department-card/department-card';
 import { NewsCard } from '../../shared/news-card/news-card';
 
@@ -14,6 +16,17 @@ import { NewsCard } from '../../shared/news-card/news-card';
 })
 export class Home {
   protected readonly departments = DEPARTMENTS;
-  protected readonly news = NEWS;
   protected readonly admissionDocs = ADMISSION.documents;
+  /** آخر ثلاثة أخبار منشورة. القسم مخفي ما دامت فارغة. */
+  protected readonly news = signal<readonly NewsSummary[]>([]);
+
+  constructor() {
+    const reader = inject(NEWS_READER);
+    afterNextRender(() => {
+      reader.list().then(
+        (list) => this.news.set(list.slice(0, 3)),
+        () => undefined, // تعذّرت القراءة: تبقى الرئيسية بلا قسم الأخبار، وصفحة الأخبار تشرح السبب
+      );
+    });
+  }
 }

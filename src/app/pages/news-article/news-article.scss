@@ -1,0 +1,14 @@
+.article {
+  max-width: 680px;
+  font-size: 18px;
+  color: var(--text-2);
+  overflow-wrap: anywhere;
+
+  p {
+    margin: 0 0 18px;
+  }
+
+  p:last-child {
+    margin-block-end: 0;
+  }
+}

@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, ElementRef, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { isValidNewsDate } from '../../../core/news/news';
+import { NEWS_READER } from '../../../core/news/news-reader';
 import { AdminTranslatePipe, adminText } from '../../admin-i18n';
 import { NEWS_LIMITS, NewsDraft, NewsErrorCode, newsErrorCode } from '../../news/news-store';
 import { NEWS_STORE } from '../../news/news-store.token';
@@ -26,6 +27,7 @@ export function today(now = new Date()): string {
 })
 export class AdminNewsForm {
   private readonly store = inject(NEWS_STORE);
+  private readonly siteNews = inject(NEWS_READER);
   private readonly router = inject(Router);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
 
@@ -95,6 +97,7 @@ export class AdminNewsForm {
       const draft: NewsDraft = { ...values, title: values.title.trim(), body: values.body.trim() };
       if (this.id) await this.store.update(this.id, draft);
       else await this.store.create(draft);
+      this.siteNews.clear();
       this.saved = values; // حُفظ، فلا سؤال عند الخروج
       await this.router.navigateByUrl('/admin', { state: { done: this.id ? 'updated' : 'created' } });
     } catch (e) {

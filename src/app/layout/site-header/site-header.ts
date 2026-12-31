@@ -57,7 +57,7 @@ export class SiteHeader {
     { key: 'about', path: '/about' },
     { key: 'departments' },
     { key: 'admission', path: '/admission' },
-    { key: 'news' },
+    { key: 'news', path: '/news' },
     { key: 'contact', path: '/contact' },
   ];
   protected readonly open = signal(false);

@@ -1,0 +1,23 @@
+<app-page-hero [title]="'newsPage.title' | t" [backLabel]="'newsPage.back' | t" [lead]="'newsPage.lead' | t" />
+
+<section class="section" aria-labelledby="n-all">
+  <div class="section__inner">
+    <h2 id="n-all" class="section__title">{{ 'newsPage.all' | t }}</h2>
+    @if (news(); as list) {
+      @if (list.length) {
+        <div class="list-grid">
+          @for (n of list; track n.id) {
+            <app-news-card [item]="n" />
+          }
+        </div>
+      } @else {
+        <p class="note">{{ 'newsPage.empty' | t }}</p>
+      }
+    } @else if (failed()) {
+      <p class="note" role="alert">{{ 'newsPage.failed' | t }}</p>
+      <button class="link-more retry" type="button" (click)="load()">{{ 'newsPage.retry' | t }}</button>
+    } @else {
+      <p class="note">{{ 'newsPage.loading' | t }}</p>
+    }
+  </div>
+</section>

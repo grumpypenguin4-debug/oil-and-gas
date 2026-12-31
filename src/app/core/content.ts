@@ -2,7 +2,6 @@ import departmentsJson from '../../content/ar/departments.json';
 import aboutJson from '../../content/ar/about.json';
 import admissionJson from '../../content/ar/admission.json';
 import contactJson from '../../content/ar/contact.json';
-import newsJson from '../../content/ar/news.json';
 
 export interface Department {
   id: string;
@@ -19,13 +18,7 @@ export interface Department {
   study: string;
 }
 
-export interface NewsItem {
-  id: string;
-  title: string;
-}
-
 export const DEPARTMENTS: readonly Department[] = departmentsJson;
-export const NEWS: readonly NewsItem[] = newsJson;
 
 export interface Contact {
   address: string;

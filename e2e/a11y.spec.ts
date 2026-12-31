@@ -1,11 +1,12 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test } from '@playwright/test';
+import { expect, test } from './helpers/test';
 
 const PAGES = [
   '/',
   '/about',
   '/admission',
   '/contact',
+  '/news',
   '/departments/chemical',
   '/departments/petroleum',
   '/departments/environmental',
@@ -60,7 +61,7 @@ test.describe('لوحة المفاتيح والتركيز', () => {
 
   test('كل عنصر تفاعلي يصله التركيز له حلقة ظاهرة بتباين 3:1 على الأقل مع خلفيته', async ({ page, isMobile }) => {
     test.skip(isMobile, 'لوحة المفاتيح على سطح المكتب');
-    for (const path of ['/', '/about', '/admission', '/contact', '/departments/it', '/components']) {
+    for (const path of ['/', '/about', '/admission', '/contact', '/news', '/departments/it', '/components']) {
       await page.goto(path);
       const interactive = await page.locator('a[href], button').count();
       const bad: string[] = [];
@@ -94,7 +95,7 @@ test.describe('لوحة المفاتيح والتركيز', () => {
 
 test('إعادة التدفق: لا تمرير أفقي عند 320px في أي صفحة', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 700 });
-  for (const path of ['/', '/about', '/admission', '/contact', '/departments/chemical', '/departments/petroleum', '/departments/environmental', '/departments/it', '/admin/login']) {
+  for (const path of ['/', '/about', '/admission', '/contact', '/news', '/departments/chemical', '/departments/petroleum', '/departments/environmental', '/departments/it', '/admin/login']) {
     await page.goto(path);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(overflow, path).toBeLessThanOrEqual(0);
