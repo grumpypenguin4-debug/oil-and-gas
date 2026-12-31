@@ -41,3 +41,4 @@
 | 0034 | 0034-add-news-export.patch | add news export | 2026-12-31 |
 | 0035 | 0035-add-search-metadata.patch | add search metadata | 2026-12-31 |
 | 0036 | 0036-add-security-headers.patch | add security headers | 2026-12-31 |
+| 0037 | 0037-add-contact-form.patch | add contact form | 2026-12-31 |

@@ -1,0 +1,57 @@
+@if (state() === 'sent') {
+  <p class="sent" role="status" tabindex="-1">{{ 'contactForm.sent' | t }}</p>
+} @else {
+  <p class="split__lead">{{ 'contactForm.lead' | t }}</p>
+  @if (state() === 'failed') {
+    <p class="form-alert" role="alert">
+      {{ 'contactForm.failed' | t }}
+      <a class="contact-link" [href]="'mailto:' + contact.email"
+        ><bdi dir="ltr">{{ contact.email }}</bdi></a
+      >
+    </p>
+  }
+  <!-- action وmethod: يعمل النموذج حتى قبل تحميل الجافاسكربت أو دونه -->
+  <form [action]="endpoint" method="post" novalidate (submit)="submit($event)">
+    <input type="hidden" name="access_key" [value]="accessKey" />
+    <input type="hidden" name="subject" [value]="'contactForm.subject' | t" />
+    <input class="trap" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+    @for (f of fields; track f.name) {
+      <div class="field">
+        <label [for]="'contact-' + f.name">{{ 'contactForm.' + f.name | t }}</label>
+        @if (f.name === 'message') {
+          <textarea
+            id="contact-message"
+            name="message"
+            rows="6"
+            maxlength="5000"
+            required
+            (input)="recheck(f.name, $event)"
+            [attr.aria-invalid]="errors()[f.name] ? 'true' : null"
+            [attr.aria-describedby]="errors()[f.name] ? 'contact-message-error' : null"
+          ></textarea>
+        } @else {
+          <input
+            [id]="'contact-' + f.name"
+            [name]="f.name"
+            [type]="f.type"
+            [autocomplete]="f.autocomplete"
+            [attr.dir]="f.type === 'email' ? 'ltr' : null"
+            maxlength="200"
+            required
+            (input)="recheck(f.name, $event)"
+            [attr.aria-invalid]="errors()[f.name] ? 'true' : null"
+            [attr.aria-describedby]="errors()[f.name] ? 'contact-' + f.name + '-error' : null"
+          />
+        }
+        @if (errors()[f.name]; as key) {
+          <p class="field__error" [id]="'contact-' + f.name + '-error'">{{ 'contactForm.' + key | t }}</p>
+        }
+      </div>
+    }
+
+    <button class="btn btn--dark" type="submit" [disabled]="state() === 'sending'">
+      {{ (state() === 'sending' ? 'contactForm.sending' : 'contactForm.send') | t }}
+    </button>
+  </form>
+}

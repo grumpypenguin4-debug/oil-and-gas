@@ -11,7 +11,13 @@ import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const out = join(root, 'dist', 'oil-and-gas', 'browser');
-const siteUrl = JSON.parse(readFileSync(join(root, 'src', 'content', 'site.json'), 'utf8')).url.replace(/\/+$/, '');
+const site = JSON.parse(readFileSync(join(root, 'src', 'content', 'site.json'), 'utf8'));
+const siteUrl = site.url.replace(/\/+$/, '');
+
+if (site.contactFormKey && !/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(site.contactFormKey)) {
+  console.error('src/content/site.json: "contactFormKey" is not a Web3Forms access key (8-4-4-4-12 characters)');
+  process.exit(1);
+}
 
 const pages = readdirSync(out, { recursive: true })
   .filter((f) => f === 'index.html' || f.endsWith(`${sep}index.html`))

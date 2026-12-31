@@ -1,0 +1,27 @@
+@use '../../../shared/form';
+
+:host {
+  display: block;
+}
+
+form {
+  max-width: 560px;
+}
+
+textarea {
+  line-height: 1.8;
+  resize: vertical;
+}
+
+// فخ للرسائل الآلية: لا يراه الزائر ولا قارئ الشاشة
+.trap {
+  display: none;
+}
+
+.sent {
+  margin: 0;
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  border-inline-start: 5px solid var(--sea);
+  font-weight: 600;
+}
