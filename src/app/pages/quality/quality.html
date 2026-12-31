@@ -1,0 +1,18 @@
+<app-page-hero
+  [title]="'qualityPage.title' | t"
+  [backLabel]="'qualityPage.back' | t"
+  [lead]="quality.lead"
+/>
+
+@for (s of quality.sections; track s.title; let i = $index) {
+  <section class="section" [attr.aria-labelledby]="'q-' + i">
+    <div class="split">
+      <h2 [id]="'q-' + i" class="section__title split__title">{{ s.title }}</h2>
+      <div class="split__body split__body--muted">
+        @for (p of s.paragraphs; track p) {
+          <p>{{ p }}</p>
+        }
+      </div>
+    </div>
+  </section>
+}

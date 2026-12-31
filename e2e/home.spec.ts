@@ -415,8 +415,8 @@ test.describe('صفحة عن المعهد', () => {
       await expect(page.getByRole('heading', { name, level: 2, exact: true })).toBeVisible();
     }
     await expect(page.locator('#b-summary ~ div p')).toHaveCount(3);
-    await expect(page.locator('.fact')).toHaveCount(6);
-    await expect(page.locator('.fact').filter({ hasText: 'سنة التأسيس' })).toContainText('2019');
+    await expect(page.locator('#b-facts ~ dl .fact')).toHaveCount(6);
+    await expect(page.locator('#b-facts ~ dl .fact').filter({ hasText: 'سنة التأسيس' })).toContainText('2019');
     await expect(page.locator('.pillar')).toHaveCount(3);
     for (const name of ['الرؤية', 'الرسالة', 'القيم']) {
       await expect(page.getByRole('heading', { name, level: 3, exact: true })).toBeVisible();
@@ -476,7 +476,7 @@ test.describe('صفحة عن المعهد', () => {
 });
 
 test.describe('صفحة التواصل', () => {
-  test('تُحمَّل ببيانات التواصل كروابط، دون ساعات دوام لأنها غير مذكورة في الوثائق', async ({ page }) => {
+  test('تُحمَّل ببيانات التواصل كروابط', async ({ page }) => {
     await page.goto('/contact');
     await expect(page).toHaveTitle('التواصل | معهد الزاوية العالي');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('التواصل');
@@ -486,7 +486,6 @@ test.describe('صفحة التواصل', () => {
     await expect(main.locator('a[href="tel:+218913607591"]')).toBeVisible();
     await expect(main.locator('a[href="mailto:zog@edu.ly"]')).toBeVisible();
     expect(await main.innerText()).not.toContain('[');
-    expect(await main.innerText()).not.toContain('ساعات');
     await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
   });
 

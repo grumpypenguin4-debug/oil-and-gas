@@ -17,6 +17,22 @@
   </div>
 </section>
 
+@if (admission.dates.length) {
+  <section class="section" aria-labelledby="a-dates">
+    <div class="split">
+      <h2 id="a-dates" class="section__title split__title">{{ 'admissionPage.dates' | t }}</h2>
+      <dl class="facts">
+        @for (d of admission.dates; track d.label) {
+          <div class="fact">
+            <dt>{{ d.label }}</dt>
+            <dd>{{ d.value }}</dd>
+          </div>
+        }
+      </dl>
+    </div>
+  </section>
+}
+
 <section class="section" aria-labelledby="a-docs">
   <div class="split">
     <h2 id="a-docs" class="section__title split__title">{{ 'admissionPage.documents' | t }}</h2>

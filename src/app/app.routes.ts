@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 import { ADMIN_ROUTES } from './admin/admin.routes';
-import { DEPARTMENTS } from './core/content';
+import { DEPARTMENTS, QUALITY } from './core/content';
 
 export const routes: Routes = [
   {
@@ -23,6 +23,15 @@ export const routes: Routes = [
     title: 'سياسة الخصوصية | معهد الزاوية العالي',
     loadComponent: () => import('./pages/privacy/privacy').then((m) => m.PrivacyPage),
   },
+  ...(QUALITY.sections.length
+    ? [
+        {
+          path: 'quality',
+          title: 'الجودة وضمان الجودة | معهد الزاوية العالي',
+          loadComponent: () => import('./pages/quality/quality').then((m) => m.QualityPage),
+        },
+      ]
+    : []),
   {
     path: 'news',
     title: 'الأخبار | معهد الزاوية العالي',

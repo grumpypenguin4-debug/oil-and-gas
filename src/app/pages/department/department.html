@@ -15,10 +15,13 @@
     @for (p of department().about; track p) {
       <p>{{ p }}</p>
     }
+    @if (department().head) {
+      <p>{{ 'department.head' | t }}: {{ department().head }}</p>
+    }
   </div>
 </section>
 
-<section class="section section--white" aria-label="{{ 'department.vision' | t }} / {{ 'department.mission' | t }}">
+<section class="section" aria-label="{{ 'department.vision' | t }} / {{ 'department.mission' | t }}">
   <div class="section__inner pillars">
     <article class="pillar" [style.border-block-start-color]="department().color">
       <h2>{{ 'department.vision' | t }}</h2>
@@ -45,7 +48,20 @@
   </div>
 </section>
 
-<section class="section section--white" aria-labelledby="d-cta">
+@if (department().careers?.length) {
+  <section class="section split" aria-labelledby="d-careers">
+    <h2 id="d-careers" class="section__title split__title">{{ 'department.careers' | t }}</h2>
+    <div class="split__body">
+      <ul class="list">
+        @for (c of department().careers; track c) {
+          <li>{{ c }}</li>
+        }
+      </ul>
+    </div>
+  </section>
+}
+
+<section class="section" aria-labelledby="d-cta">
   <div class="section__inner cta">
     <h2 id="d-cta" class="section__title">{{ 'department.cta' | t }}</h2>
     <div class="cta__actions">

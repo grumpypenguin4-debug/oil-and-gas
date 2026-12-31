@@ -10,7 +10,12 @@
     <dl class="facts">
       <div class="fact">
         <dt>{{ 'contactPage.address' | t }}</dt>
-        <dd>{{ contact.address }}</dd>
+        <dd>
+          {{ contact.address }}
+          @if (contact.mapUrl) {
+            <br /><a class="contact-link" [href]="contact.mapUrl">{{ 'contactPage.map' | t }}</a>
+          }
+        </dd>
       </div>
       <div class="fact">
         <dt>{{ 'contactPage.phone' | t }}</dt>
@@ -32,6 +37,29 @@
           >
         </dd>
       </div>
+      @if (contact.hours.length) {
+        <div class="fact">
+          <dt>{{ 'contactPage.hours' | t }}</dt>
+          <dd>
+            @for (h of contact.hours; track h) {
+              <div>{{ h }}</div>
+            }
+          </dd>
+        </div>
+      }
+      @if (contact.social.length) {
+        <div class="fact">
+          <dt>{{ 'contactPage.social' | t }}</dt>
+          <dd>
+            @for (s of contact.social; track s.url; let last = $last) {
+              <a class="contact-link" [href]="s.url">{{ s.label }}</a
+              >@if (!last) {
+                <span aria-hidden="true"> / </span>
+              }
+            }
+          </dd>
+        </div>
+      }
     </dl>
   </div>
 </section>

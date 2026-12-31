@@ -9,7 +9,7 @@ describe('SiteFooter', () => {
     await fixture.whenStable();
     const el = fixture.nativeElement as HTMLElement;
     const hrefs = Array.from(el.querySelectorAll('a')).map((a) => a.getAttribute('href'));
-    expect(hrefs).toEqual(['tel:+218913607591', 'tel:+218913713211', 'mailto:zog@edu.ly', '/privacy']);
+    expect(hrefs.filter((h) => h !== '/quality')).toEqual(['tel:+218913607591', 'tel:+218913713211', 'mailto:zog@edu.ly', '/privacy']);
     expect(el.textContent).toContain('الزاوية');
     expect(el.textContent).not.toContain('[');
   });

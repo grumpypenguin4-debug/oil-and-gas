@@ -203,5 +203,6 @@ git push
 | [06-design/README.md](06-design/README.md) | للجميع | مرجع تصميم الموقع (ألوان، خطوط، مكونات) |
 | [03-guides/RUN.md](03-guides/RUN.md) | للمتقدم | أوامر التشغيل والبناء |
 | [03-guides/ADMIN-SETUP.md](03-guides/ADMIN-SETUP.md) | لمسؤول المشروع | خطوات إعداد Firebase للوحة التحكم |
+| [03-guides/SITE-SETTINGS.md](03-guides/SITE-SETTINGS.md) | لمسؤول المشروع | النطاق ونموذج التواصل وملء المحتوى الناقص |
 | [03-guides/TESTING.md](03-guides/TESTING.md) | للمتقدم | تفاصيل الاختبارات |
 | [03-guides/CONVENTIONS.md](03-guides/CONVENTIONS.md) | للمتقدم | أعراف الكود و git |

@@ -49,6 +49,53 @@
   </div>
 </section>
 
+@if (about.goals.length) {
+  <section class="section" aria-labelledby="b-goals">
+    <div class="split">
+      <h2 id="b-goals" class="section__title split__title">{{ 'aboutPage.goals' | t }}</h2>
+      <div class="split__body">
+        <ol class="list">
+          @for (g of about.goals; track g) {
+            <li>{{ g }}</li>
+          }
+        </ol>
+      </div>
+    </div>
+  </section>
+}
+
+@if (about.dean.paragraphs.length) {
+  <section class="section" aria-labelledby="b-dean">
+    <div class="split">
+      <h2 id="b-dean" class="section__title split__title">{{ 'aboutPage.dean' | t }}</h2>
+      <div class="split__body split__body--muted">
+        @for (p of about.dean.paragraphs; track p) {
+          <p>{{ p }}</p>
+        }
+        @if (about.dean.name) {
+          <p><strong>{{ about.dean.name }}</strong></p>
+        }
+      </div>
+    </div>
+  </section>
+}
+
+@if (about.structure.length) {
+  <section class="section" aria-labelledby="b-structure">
+    <div class="split">
+      <h2 id="b-structure" class="section__title split__title">{{ 'aboutPage.structure' | t }}</h2>
+      <dl class="facts">
+        @for (s of about.structure; track s.role) {
+          <div class="fact">
+            <dt>{{ s.role }}</dt>
+            <dd>{{ s.name }}</dd>
+          </div>
+        }
+      </dl>
+    </div>
+  </section>
+}
+
 <section class="section" aria-labelledby="b-facilities">
   <div class="split">
     <h2 id="b-facilities" class="section__title split__title">{{ 'aboutPage.facilities' | t }}</h2>

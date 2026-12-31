@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { CONTACT, DEPARTMENTS } from '../../core/content';
+import { CONTACT, DEPARTMENTS, QUALITY } from '../../core/content';
 import { TranslatePipe } from '../../core/i18n';
 
 @Component({
@@ -53,7 +53,13 @@ import { TranslatePipe } from '../../core/i18n';
       </div>
       <div class="footer__copy">
         <p>{{ 'footer.copyright' | t }}</p>
-        <a routerLink="/privacy">{{ 'footer.privacy' | t }}</a>
+        <p>
+          @if (hasQuality) {
+            <a routerLink="/quality">{{ 'footer.quality' | t }}</a>
+            <span aria-hidden="true"> / </span>
+          }
+          <a routerLink="/privacy">{{ 'footer.privacy' | t }}</a>
+        </p>
       </div>
     </footer>
   `,
@@ -61,4 +67,5 @@ import { TranslatePipe } from '../../core/i18n';
 export class SiteFooter {
   protected readonly departments = DEPARTMENTS;
   protected readonly contact = CONTACT;
+  protected readonly hasQuality = QUALITY.sections.length > 0;
 }

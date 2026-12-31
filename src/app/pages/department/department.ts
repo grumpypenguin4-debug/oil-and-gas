@@ -10,6 +10,7 @@ import { PageHero } from '../../shared/page-hero/page-hero';
 
 @Component({
   selector: 'app-department-page',
+  host: { class: 'alternate' },
   imports: [RouterLink, TranslatePipe, DepartmentCard, PageHero],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './department.scss',
