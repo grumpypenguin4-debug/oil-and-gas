@@ -3,7 +3,8 @@ import { expect, test } from './helpers/test';
 const KB = 1024;
 
 test.describe('ميزانية الأداء', () => {
-  for (const path of ['/', '/admission', '/departments/petroleum']) {
+  // الرئيسية وحدها فيها صورة المبنى (حتى 110KB على الشاشات عالية الكثافة)
+  for (const [path, imageKB] of [['/', 150], ['/admission', 40], ['/departments/petroleum', 40]] as const) {
     test(`حجم ما يُحمَّل في ${path}`, async ({ page }) => {
       const sizes = { js: 0, css: 0, font: 0, image: 0, all: 0 };
       page.on('response', async (res) => {
@@ -24,7 +25,7 @@ test.describe('ميزانية الأداء', () => {
       expect(sizes.js, 'js').toBeLessThanOrEqual(330 * KB);
       expect(sizes.css, 'css').toBeLessThanOrEqual(20 * KB);
       expect(sizes.font, 'fonts').toBeLessThanOrEqual(350 * KB);
-      expect(sizes.image, 'images').toBeLessThanOrEqual(40 * KB);
+      expect(sizes.image, 'images').toBeLessThanOrEqual(imageKB * KB);
       expect(sizes.all, 'total').toBeLessThanOrEqual(800 * KB);
     });
   }

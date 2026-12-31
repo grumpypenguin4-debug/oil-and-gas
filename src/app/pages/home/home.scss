@@ -33,31 +33,11 @@
   gap: 16px;
 }
 
-.strata {
-  position: relative;
+.hero__photo {
   flex: 1 1 320px;
+  min-width: 0;
   max-width: 460px;
-  height: 340px;
-}
-
-.strata__layer {
-  position: absolute;
-  inset-inline: 0;
-}
-
-.strata__layer--1 { inset-block-start: 0; height: 60px; background: var(--layer-1); }
-.strata__layer--2 { inset-block-start: 60px; height: 80px; background: var(--sea); }
-.strata__layer--oil { inset-block-start: 140px; height: 50px; background: var(--amber); }
-.strata__layer--3 { inset-block-start: 190px; height: 90px; background: var(--steel); }
-.strata__layer--4 { inset-block-start: 280px; height: 60px; background: var(--deep); }
-
-.strata__well {
-  position: absolute;
-  inset-inline-start: 62%;
-  inset-block-start: -24px;
-  width: 6px;
-  height: 310px;
-  background: var(--white);
+  height: auto;
 }
 
 .section__title--spaced {

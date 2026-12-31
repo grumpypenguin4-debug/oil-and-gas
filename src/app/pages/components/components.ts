@@ -39,7 +39,6 @@ export class Components {
     { token: '--line', hex: '#d5dee2', role: 'line' },
     { token: '--text-2', hex: '#3f5560', role: 'text2' },
     { token: '--text-on-dark', hex: '#d3e0e6', role: 'textOnDark' },
-    { token: '--layer-1', hex: '#1e4a5e', role: 'layer1' },
   ];
 
   protected readonly typeSamples: readonly TypeSample[] = [

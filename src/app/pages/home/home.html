@@ -7,14 +7,16 @@
       <a class="btn btn--outline" routerLink="/" fragment="departments">{{ 'hero.ctaDepartments' | t }}</a>
     </div>
   </div>
-  <div class="strata" role="img" [attr.aria-label]="'hero.artLabel' | t">
-    <div class="strata__layer strata__layer--1"></div>
-    <div class="strata__layer strata__layer--2"></div>
-    <div class="strata__layer strata__layer--oil"></div>
-    <div class="strata__layer strata__layer--3"></div>
-    <div class="strata__layer strata__layer--4"></div>
-    <div class="strata__well"></div>
-  </div>
+  <img
+    class="hero__photo"
+    src="assets/building-960.webp"
+    srcset="assets/building-480.webp 480w, assets/building-720.webp 720w, assets/building-960.webp 960w"
+    sizes="(max-width: 520px) calc(100vw - 40px), 460px"
+    width="960"
+    height="1120"
+    fetchpriority="high"
+    [alt]="'hero.photoAlt' | t"
+  />
 </section>
 
 <section id="about" class="section split">

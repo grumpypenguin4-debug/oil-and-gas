@@ -15,6 +15,16 @@ test.describe('الصفحة الرئيسية', () => {
     await expect(page.getByRole('heading', { level: 1 })).toContainText('قطاع الطاقة');
   });
 
+  test('صورة مبنى المعهد تُحمَّل بنسبتها الصحيحة وبلا تشويه', async ({ page }) => {
+    const photo = page.getByRole('img', { name: 'مبنى معهد الزاوية العالي' });
+    await photo.scrollIntoViewIfNeeded();
+    await expect.poll(() => photo.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+    const box = (await photo.boundingBox())!;
+    expect(box.width).toBeGreaterThanOrEqual(320);
+    expect(box.width).toBeLessThanOrEqual(460);
+    expect(box.height / box.width).toBeCloseTo(1120 / 960, 1);
+  });
+
   test('الأقسام الأربعة ظاهرة، وقسم الأخبار مخفي ما دام لا خبر منشوراً', async ({ page }) => {
     await expect(page.locator('app-department-card')).toHaveCount(4);
     await expect(page.locator('#news')).toHaveCount(0);
@@ -212,7 +222,7 @@ test.describe('صفحة مراجعة المكونات', () => {
         rgb: getComputedStyle(el).backgroundColor,
       })),
     );
-    expect(chips).toHaveLength(12);
+    expect(chips).toHaveLength(11);
     for (const { hex, rgb } of chips) {
       const n = parseInt(hex.slice(1), 16);
       expect(rgb, hex).toBe(`rgb(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255})`);

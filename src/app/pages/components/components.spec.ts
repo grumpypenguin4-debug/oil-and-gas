@@ -14,10 +14,10 @@ describe('Components page', () => {
     return fixture;
   }
 
-  it('shows 12 colour swatches, 4 department cards, 1 news card and 3 button styles', async () => {
+  it('shows 11 colour swatches, 4 department cards, 1 news card and 3 button styles', async () => {
     const fixture = await create();
     const el = fixture.nativeElement as HTMLElement;
-    expect(el.querySelectorAll('.swatch').length).toBe(12);
+    expect(el.querySelectorAll('.swatch').length).toBe(11);
     expect(el.querySelectorAll('app-department-card').length).toBe(4);
     expect(el.querySelectorAll('app-news-card').length).toBe(1);
     for (const cls of ['btn--primary', 'btn--dark', 'btn--outline']) {
