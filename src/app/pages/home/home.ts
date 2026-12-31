@@ -4,6 +4,7 @@ import { ADMISSION, DEPARTMENTS } from '../../core/content';
 import { TranslatePipe } from '../../core/i18n';
 import { NewsSummary } from '../../core/news/news';
 import { NEWS_READER } from '../../core/news/news-reader';
+import { useOrganizationData } from '../../core/organization';
 import { DepartmentCard } from '../../shared/department-card/department-card';
 import { NewsCard } from '../../shared/news-card/news-card';
 
@@ -21,6 +22,7 @@ export class Home {
   protected readonly news = signal<readonly NewsSummary[]>([]);
 
   constructor() {
+    useOrganizationData();
     const reader = inject(NEWS_READER);
     afterNextRender(() => {
       reader.list().then(

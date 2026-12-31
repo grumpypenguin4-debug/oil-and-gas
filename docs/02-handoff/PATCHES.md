@@ -39,3 +39,4 @@
 | 0032 | 0032-add-news-management.patch | add news management | 2026-12-31 |
 | 0033 | 0033-show-published-news.patch | show published news | 2026-12-31 |
 | 0034 | 0034-add-news-export.patch | add news export | 2026-12-31 |
+| 0035 | 0035-add-search-metadata.patch | add search metadata | 2026-12-31 |

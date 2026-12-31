@@ -1,5 +1,6 @@
 import { DestroyRef, effect, inject } from '@angular/core';
 import { Meta } from '@angular/platform-browser';
+import { PageHead } from './page-head';
 
 /** وصف الموقع الافتراضي. يجب أن يطابق وسم description في `src/index.html` (يفحصه اختبار E2E). */
 export const SITE_DESCRIPTION =
@@ -10,9 +11,9 @@ export const SITE_DESCRIPTION =
  * يُستدعى من سياق حقن (constructor).
  */
 export function usePageDescription(text: () => string): void {
-  const meta = inject(Meta);
-  effect(() => meta.updateTag({ name: 'description', content: text() }));
-  inject(DestroyRef).onDestroy(() => meta.updateTag({ name: 'description', content: SITE_DESCRIPTION }));
+  const head = inject(PageHead);
+  effect(() => head.setDescription(text()));
+  inject(DestroyRef).onDestroy(() => head.setDescription(SITE_DESCRIPTION));
 }
 
 /** يطلب من محركات البحث ألا تفهرس الصفحة ولا تتبع روابطها، ويزيل الوسم عند مغادرتها. */

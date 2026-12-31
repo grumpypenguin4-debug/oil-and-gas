@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { Title } from '@angular/platform-browser';
 import { ActivatedRoute } from '@angular/router';
 import { TranslatePipe, translate } from '../../core/i18n';
 import { NewsArticle, formatNewsDate, newsParagraphs } from '../../core/news/news';
 import { NEWS_READER } from '../../core/news/news-reader';
+import { PageHead } from '../../core/page-head';
 import { usePageDescription } from '../../core/site';
 import { PageHero } from '../../shared/page-hero/page-hero';
 
@@ -18,7 +18,7 @@ import { PageHero } from '../../shared/page-hero/page-hero';
 })
 export class NewsArticlePage {
   private readonly reader = inject(NEWS_READER);
-  private readonly title = inject(Title);
+  private readonly head = inject(PageHead);
   private requested = '';
 
   protected readonly article = signal<NewsArticle | null>(null);
@@ -45,6 +45,6 @@ export class NewsArticlePage {
     }
     this.article.set(result);
     this.state.set('ready');
-    this.title.setTitle(`${result.title} | معهد الزاوية العالي`);
+    this.head.setTitle(`${result.title} | معهد الزاوية العالي`);
   }
 }

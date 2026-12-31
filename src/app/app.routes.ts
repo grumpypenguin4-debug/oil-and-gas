@@ -53,6 +53,12 @@ export const routes: Routes = [
     children: ADMIN_ROUTES,
   },
   {
+    // تُولَّد منها 404.html التي تعرضها الاستضافة لأي عنوان مجهول
+    path: '404',
+    title: 'الصفحة غير موجودة',
+    loadComponent: () => import('./pages/not-found/not-found').then((m) => m.NotFound),
+  },
+  {
     path: '**',
     title: 'الصفحة غير موجودة',
     loadComponent: () => import('./pages/not-found/not-found').then((m) => m.NotFound),
