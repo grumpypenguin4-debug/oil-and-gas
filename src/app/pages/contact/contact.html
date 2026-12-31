@@ -37,7 +37,7 @@
 </section>
 
 @if (formEnabled) {
-  <section class="section section--white" aria-labelledby="c-form">
+  <section class="section" aria-labelledby="c-form">
     <div class="split">
       <h2 id="c-form" class="section__title split__title">{{ 'contactForm.title' | t }}</h2>
       <app-contact-form class="split__body" />
@@ -45,7 +45,7 @@
   </section>
 }
 
-<section class="section" [class.section--white]="!formEnabled" aria-labelledby="c-apply">
+<section class="section" aria-labelledby="c-apply">
   <div class="split">
     <h2 id="c-apply" class="section__title split__title">{{ 'contactPage.apply' | t }}</h2>
     <div class="split__body">

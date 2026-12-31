@@ -37,7 +37,8 @@ h3 {
   padding: 88px var(--gutter);
 }
 
-.section--white {
+.section--white,
+.alternate > .section:nth-of-type(even) {
   background: var(--white);
   border-block: 1px solid var(--line);
 }

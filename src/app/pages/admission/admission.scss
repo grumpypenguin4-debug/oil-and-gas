@@ -9,3 +9,13 @@
   margin-block-start: 32px;
 }
 
+.question {
+  margin: 0 0 4px;
+  font-size: 23px;
+  line-height: 1.5;
+}
+
+.split__body .answer {
+  margin-block-end: 24px;
+  color: var(--text-2);
+}

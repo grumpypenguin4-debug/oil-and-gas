@@ -9,6 +9,7 @@ import { PageHero } from '../../shared/page-hero/page-hero';
 
 @Component({
   selector: 'app-contact-page',
+  host: { class: 'alternate' },
   imports: [RouterLink, TranslatePipe, PageHero, ContactForm],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './contact.html',

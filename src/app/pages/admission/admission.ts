@@ -8,6 +8,7 @@ import { PageHero } from '../../shared/page-hero/page-hero';
 
 @Component({
   selector: 'app-admission-page',
+  host: { class: 'alternate' },
   imports: [RouterLink, TranslatePipe, DepartmentCard, PageHero],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './admission.scss',

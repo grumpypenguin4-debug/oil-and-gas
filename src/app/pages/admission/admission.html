@@ -17,7 +17,7 @@
   </div>
 </section>
 
-<section class="section section--white" aria-labelledby="a-docs">
+<section class="section" aria-labelledby="a-docs">
   <div class="split">
     <h2 id="a-docs" class="section__title split__title">{{ 'admissionPage.documents' | t }}</h2>
     <div class="split__body">
@@ -44,7 +44,7 @@
   </div>
 </section>
 
-<section class="section section--white" aria-labelledby="a-transfer">
+<section class="section" aria-labelledby="a-transfer">
   <div class="split">
     <h2 id="a-transfer" class="section__title split__title">{{ 'admissionPage.transfer' | t }}</h2>
     <div class="split__body">
@@ -53,6 +53,18 @@
           <li>{{ t }}</li>
         }
       </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="a-faq">
+  <div class="split">
+    <h2 id="a-faq" class="section__title split__title">{{ 'admissionPage.faq' | t }}</h2>
+    <div class="split__body">
+      @for (f of admission.faq; track f.question) {
+        <h3 class="question">{{ f.question }}</h3>
+        <p class="answer">{{ f.answer }}</p>
+      }
     </div>
   </div>
 </section>
@@ -69,7 +81,7 @@
   </div>
 </section>
 
-<section class="section section--white" aria-labelledby="a-cta">
+<section class="section" aria-labelledby="a-cta">
   <div class="section__inner cta">
     <div>
       <h2 id="a-cta" class="section__title">{{ 'admissionPage.cta' | t }}</h2>

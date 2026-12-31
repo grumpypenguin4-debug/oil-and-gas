@@ -33,6 +33,8 @@ export interface Admission {
   documents: readonly string[];
   study: readonly string[];
   transfer: readonly string[];
+  /** أسئلة شائعة، إجاباتها من نصوص الصفحة نفسها */
+  faq: readonly { question: string; answer: string }[];
 }
 
 export const ADMISSION: Admission = admissionJson;

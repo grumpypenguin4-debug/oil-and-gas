@@ -42,3 +42,4 @@
 | 0035 | 0035-add-search-metadata.patch | add search metadata | 2026-12-31 |
 | 0036 | 0036-add-security-headers.patch | add security headers | 2026-12-31 |
 | 0037 | 0037-add-contact-form.patch | add contact form | 2026-12-31 |
+| 0038 | 0038-add-admission-faq.patch | add admission faq | 2026-12-31 |

@@ -16,6 +16,9 @@ describe('AdmissionPage', () => {
     expect(el.querySelectorAll('#a-conditions ~ div li').length).toBe(ADMISSION.conditions.length);
     expect(el.querySelectorAll('#a-docs ~ div li').length).toBe(ADMISSION.documents.length);
     expect(el.querySelectorAll('#a-transfer ~ div li').length).toBe(ADMISSION.transfer.length);
+    expect(Array.from(el.querySelectorAll('.question')).map((q) => q.textContent)).toEqual(
+      ADMISSION.faq.map((f) => f.question),
+    );
     expect(el.querySelectorAll('app-department-card').length).toBe(4);
   });
 });
