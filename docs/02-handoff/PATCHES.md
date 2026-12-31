@@ -45,3 +45,4 @@
 | 0038 | 0038-add-admission-faq.patch | add admission faq | 2026-12-31 |
 | 0039 | 0039-add-privacy-page.patch | add privacy page | 2026-12-31 |
 | 0040 | 0040-add-content-slots.patch | add content slots | 2026-12-31 |
+| 0041 | 0041-enable-contact-form.patch | enable contact form | 2026-12-31 |
