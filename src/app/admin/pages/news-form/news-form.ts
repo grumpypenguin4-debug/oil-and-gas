@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, ElementRef, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { isValidNewsDate } from '../../../core/news/news';
+import { isValidNewsDate, today } from '../../../core/news/news';
 import { NEWS_READER } from '../../../core/news/news-reader';
 import { AdminTranslatePipe, adminText } from '../../admin-i18n';
 import { NEWS_LIMITS, NewsDraft, NewsErrorCode, newsErrorCode } from '../../news/news-store';
@@ -9,12 +9,6 @@ import { NEWS_STORE } from '../../news/news-store.token';
 type TextField = 'title' | 'date' | 'body';
 
 const FIELDS: readonly TextField[] = ['title', 'date', 'body'];
-
-/** تاريخ اليوم بتوقيت الجهاز بصيغة YYYY-MM-DD. */
-export function today(now = new Date()): string {
-  const pad = (n: number) => String(n).padStart(2, '0');
-  return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
-}
 
 /** نموذج واحد لإضافة خبر (`/admin/news/new`) وتعديله (`/admin/news/:id`). */
 @Component({

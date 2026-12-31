@@ -1,4 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
+import { readFile } from 'node:fs/promises';
 import { Page } from '@playwright/test';
 import { mockFirebase } from './helpers/firebase-mock';
 import { FirestoreMock } from './helpers/firestore-mock';
@@ -74,6 +75,19 @@ test.describe('إدارة الأخبار في /admin', () => {
     await expect(page.getByLabel('العنوان')).toBeFocused();
     await expectAccessible(page);
     expect(await overflow()).toBeLessThanOrEqual(0);
+  });
+
+  test('تصدير الأخبار ينزّل ملفاً فيه المنشور والمخفي بنصوصهما', async ({ page }) => {
+    await openPanel(page, new FirestoreMock(SEED));
+    const download = page.waitForEvent('download');
+    await page.getByRole('button', { name: 'تصدير الأخبار' }).click();
+    const file = await download;
+    expect(file.suggestedFilename()).toMatch(/^news-\d{4}-\d{2}-\d{2}\.json$/);
+    const { news } = JSON.parse(await readFile(await file.path(), 'utf8'));
+    expect(news).toEqual([
+      { ...SEED[1], createdAt: '2026-01-01T00:00:00.000Z' },
+      { ...SEED[0], createdAt: '2026-01-01T00:00:00.000Z' },
+    ]);
   });
 
   test('رفض قاعدة البيانات أو انقطاع الاتصال: رسالة واضحة ولا يضيع النص المكتوب', async ({ page }) => {

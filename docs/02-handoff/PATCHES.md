@@ -38,3 +38,4 @@
 | 0031 | 0031-firebase-auth.patch | firebase auth | 2026-12-21 |
 | 0032 | 0032-add-news-management.patch | add news management | 2026-12-31 |
 | 0033 | 0033-show-published-news.patch | show published news | 2026-12-31 |
+| 0034 | 0034-add-news-export.patch | add news export | 2026-12-31 |

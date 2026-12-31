@@ -2,10 +2,11 @@ import { TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { vi } from 'vitest';
+import { today } from '../../../core/news/news';
 import { FakeNewsStore } from '../../news/news-store.testing';
 import { NEWS_STORE } from '../../news/news-store.token';
 import { AdminNews } from '../news/admin-news';
-import { AdminNewsForm, today } from './news-form';
+import { AdminNewsForm } from './news-form';
 
 describe('AdminNewsForm', () => {
   let harness: RouterTestingHarness;

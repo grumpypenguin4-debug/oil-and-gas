@@ -3,7 +3,12 @@
     <h1 class="admin-title">{{ 'news.title' | ta }}</h1>
     <p class="admin-lead">{{ 'news.lead' | ta }}</p>
   </div>
-  <a class="btn btn--dark" routerLink="/admin/news/new">{{ 'news.add' | ta }}</a>
+  <div class="row__actions">
+    @if (items()?.length) {
+      <button class="admin-btn" type="button" (click)="export()">{{ 'news.export' | ta }}</button>
+    }
+    <a class="btn btn--dark" routerLink="/admin/news/new">{{ 'news.add' | ta }}</a>
+  </div>
 </div>
 
 <p class="status" id="news-status" role="status" tabindex="-1">

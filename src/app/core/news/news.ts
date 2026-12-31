@@ -37,3 +37,9 @@ export function newsParagraphs(body: string): string[] {
     .map((line) => line.trim())
     .filter(Boolean);
 }
+
+/** تاريخ اليوم بتوقيت الجهاز بصيغة YYYY-MM-DD. */
+export function today(now = new Date()): string {
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+}

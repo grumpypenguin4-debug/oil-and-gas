@@ -3,6 +3,7 @@ import { Router, RouterLink } from '@angular/router';
 import { formatNewsDate } from '../../../core/news/news';
 import { NEWS_READER } from '../../../core/news/news-reader';
 import { AdminTranslatePipe } from '../../admin-i18n';
+import { downloadNews } from '../../news/news-export';
 import { NewsErrorCode, NewsRecord, newsErrorCode } from '../../news/news-store';
 import { NEWS_STORE } from '../../news/news-store.token';
 
@@ -66,6 +67,12 @@ export class AdminNews {
       this.confirming.set(null);
       this.focus('news-status'); // الصف اختفى، فلا يضيع التركيز
     });
+  }
+
+  /** نسخة احتياطية: كل الأخبار المعروضة (المنشورة والمخفية) في ملف. */
+  protected export(): void {
+    downloadNews(this.items() ?? []);
+    this.done.set('exported');
   }
 
   private async run(done: string, action: () => Promise<void>): Promise<void> {
